@@ -17,8 +17,23 @@ class FindSpecificUser extends SearchAboutUserEvent {
 
 class UpdateUser extends SearchAboutUserEvent {
   final List<UserPersonalInfo> users;
+  final int generation;
 
-  const UpdateUser(this.users);
+  const UpdateUser(this.users, {required this.generation});
   @override
-  List<Object> get props => [users];
+  List<Object> get props => [users, generation];
+}
+
+class ClearUserSearch extends SearchAboutUserEvent {
+  const ClearUserSearch();
+}
+
+class SearchAboutUserFailedEvent extends SearchAboutUserEvent {
+  final String error;
+  final int generation;
+
+  const SearchAboutUserFailedEvent(this.error, this.generation);
+
+  @override
+  List<Object> get props => [error, generation];
 }

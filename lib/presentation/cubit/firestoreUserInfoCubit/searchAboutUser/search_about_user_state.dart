@@ -18,3 +18,12 @@ class SearchAboutUserBlocLoaded extends SearchAboutUserState {
   @override
   List<Object> get props => [users];
 }
+
+class SearchAboutUserFailed extends SearchAboutUserState {
+  final String error;
+
+  const SearchAboutUserFailed(this.error);
+
+  @override
+  List<Object> get props => [error];
+}

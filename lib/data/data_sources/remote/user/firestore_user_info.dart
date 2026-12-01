@@ -399,20 +399,73 @@ class FireStoreUser {
 
   static Stream<List<UserPersonalInfo>> searchAboutUser(
       {required String name, required bool searchForSingleLetter}) {
-    name = name.toLowerCase();
-    Stream<QuerySnapshot<Map<String, dynamic>>> snapSearch;
+    final normalizedName = name.toLowerCase();
     if (searchForSingleLetter) {
-      snapSearch = _fireStoreUserCollection
-          .where("userName", isEqualTo: name)
-          .snapshots();
-    } else {
-      snapSearch = _fireStoreUserCollection
-          .where("charactersOfName", arrayContains: name)
-          .snapshots();
+      return _fireStoreUserCollection
+          .where("userName", isEqualTo: normalizedName)
+          .snapshots()
+          .map(_usersFromSnapshot);
     }
-    return snapSearch.map((snapshot) => snapshot.docs.map((doc) {
-          UserPersonalInfo userInfo = UserPersonalInfo.fromDocSnap(doc.data());
-          return userInfo;
-        }).toList());
+
+    final subscriptions =
+        <StreamSubscription<QuerySnapshot<Map<String, dynamic>>>>[];
+    final controller = StreamController<List<UserPersonalInfo>>();
+    var usersByName = <String, UserPersonalInfo>{};
+    var usersByUsername = <String, UserPersonalInfo>{};
+
+    void emitMergedUsers() {
+      final merged = <String, UserPersonalInfo>{
+        for (final user in usersByName.values) user.userId.toString(): user,
+        for (final user in usersByUsername.values)
+          user.userId.toString(): user,
+      };
+      controller.add(merged.values.toList());
+    }
+
+    subscriptions.add(
+      _fireStoreUserCollection
+          .where("charactersOfName", arrayContains: normalizedName)
+          .snapshots()
+          .listen(
+        (snapshot) {
+          usersByName = {
+            for (final user in _usersFromSnapshot(snapshot))
+              user.userId.toString(): user,
+          };
+          emitMergedUsers();
+        },
+        onError: controller.addError,
+      ),
+    );
+    subscriptions.add(
+      _fireStoreUserCollection
+          .where("userName", isGreaterThanOrEqualTo: normalizedName)
+          .where("userName", isLessThan: '$normalizedName\uf8ff')
+          .snapshots()
+          .listen(
+        (snapshot) {
+          usersByUsername = {
+            for (final user in _usersFromSnapshot(snapshot))
+              user.userId.toString(): user,
+          };
+          emitMergedUsers();
+        },
+        onError: controller.addError,
+      ),
+    );
+    controller.onCancel = () async {
+      await Future.wait(
+        subscriptions.map((subscription) => subscription.cancel()),
+      );
+    };
+    return controller.stream;
+  }
+
+  static List<UserPersonalInfo> _usersFromSnapshot(
+    QuerySnapshot<Map<String, dynamic>> snapshot,
+  ) {
+    return snapshot.docs
+        .map((doc) => UserPersonalInfo.fromDocSnap(doc.data()))
+        .toList();
   }
 }

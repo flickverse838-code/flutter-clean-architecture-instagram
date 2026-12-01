@@ -25,7 +25,8 @@ class AllUsersTimeLinePage extends StatelessWidget {
   Widget build(BuildContext context) {
     rebuildUsersInfo.value = false;
     return Scaffold(
-      appBar: isThatMobile ? searchAppBar(context) : null,
+      backgroundColor: ColorManager.black,
+      appBar: searchAppBar(context),
       body: blocBuilder(),
     );
   }
@@ -33,6 +34,8 @@ class AllUsersTimeLinePage extends StatelessWidget {
   AppBar searchAppBar(BuildContext context) {
     return AppBar(
       toolbarHeight: 50,
+      backgroundColor: ColorManager.black,
+      surfaceTintColor: ColorManager.black,
       iconTheme: IconThemeData(color: Theme.of(context).focusColor),
       title: Container(
         width: double.infinity,
