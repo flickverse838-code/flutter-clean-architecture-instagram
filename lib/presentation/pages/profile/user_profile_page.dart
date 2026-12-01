@@ -85,6 +85,7 @@ class _ProfilePageState extends State<UserProfilePage> {
           if (state is CubitUserLoaded) {
             userInfo = ValueNotifier(state.userPersonalInfo);
             return Scaffold(
+              backgroundColor: ColorManager.black,
               appBar: isThatMobile
                   ? CustomAppBar.menuOfUserAppBar(
                       context, state.userPersonalInfo.userName, bottomSheet)

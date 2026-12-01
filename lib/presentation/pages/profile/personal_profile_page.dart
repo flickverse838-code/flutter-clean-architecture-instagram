@@ -91,6 +91,7 @@ class _ProfilePageState extends State<PersonalProfilePage> {
             builder: (context, state) {
               if (state is CubitMyPersonalInfoLoaded) {
                 return Scaffold(
+                  backgroundColor: ColorManager.black,
                   appBar: isThatMobile
                       ? appBar(state.userPersonalInfo.userName)
                       : null,
@@ -120,7 +121,7 @@ class _ProfilePageState extends State<PersonalProfilePage> {
   AppBar appBar(String userName) {
     return AppBar(
       elevation: 0,
-      backgroundColor: Theme.of(context).primaryColor,
+      backgroundColor: ColorManager.black,
       title: Text(
         userName,
         style: getMediumStyle(
@@ -324,7 +325,7 @@ class _ProfilePageState extends State<PersonalProfilePage> {
                   StringsManager.editProfile.tr,
                   style: TextStyle(
                     fontSize: 17.0,
-                    color: Theme.of(context).focusColor,
+                    color: ColorManager.black,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -339,22 +340,25 @@ class _ProfilePageState extends State<PersonalProfilePage> {
   List<Widget> widgetsAboveTapBarsForWeb(UserPersonalInfo userInfo) {
     return [
       const SizedBox(width: 20),
-      editProfileButtonForWeb(),
+      editProfileButtonForWeb(userInfo),
       const SizedBox(width: 10),
-      GestureDetector(
-        child: const Icon(Icons.settings_rounded, color: ColorManager.black),
+      const GestureDetector(
+        child: Icon(Icons.settings_rounded, color: ColorManager.white),
       ),
     ];
   }
 
-  Widget editProfileButtonForWeb() {
-    return GestureDetector(
+  Widget editProfileButtonForWeb(UserPersonalInfo userInfo) {
+    return InkWell(
+      onTap: () async {
+        await Go(context).push(page: EditProfilePage(userInfo));
+        if (mounted) rebuildUserInfo.value = true;
+      },
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
         decoration: BoxDecoration(
-          color: ColorManager.transparent,
-          border: Border.all(color: ColorManager.lowOpacityGrey, width: 1),
-          borderRadius: BorderRadius.circular(3),
+          color: ColorManager.primaryGreen,
+          borderRadius: BorderRadius.circular(6),
         ),
         child: Text(
           StringsManager.editProfile.tr,

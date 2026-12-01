@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:stalkbook/config/routes/app_routes.dart';
+import 'package:stalkbook/core/resources/color_manager.dart';
 import 'package:stalkbook/core/utility/constant.dart';
 import 'package:stalkbook/core/widgets/svg_pictures.dart';
 import 'package:stalkbook/core/resources/assets_manager.dart';
@@ -248,7 +249,7 @@ class CustomAppBar {
     return AppBar(
         elevation: 0,
         iconTheme: IconThemeData(color: Theme.of(context).focusColor),
-        backgroundColor: Theme.of(context).primaryColor,
+        backgroundColor: ColorManager.black,
         title: Text(text,
             style: getMediumStyle(
                 color: Theme.of(context).focusColor, fontSize: 20)),

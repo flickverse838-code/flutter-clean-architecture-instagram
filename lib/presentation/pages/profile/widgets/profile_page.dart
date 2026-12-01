@@ -167,10 +167,12 @@ class _ProfilePageState extends State<ProfilePage> {
                       Text(
                         userInfo.userName,
                         style: TextStyle(
-                            color: Theme.of(context).focusColor,
-                            fontSize: isWidthAboveMinimum ? 25 : 15,
-                            fontWeight: FontWeight.w100),
+                          color: Theme.of(context).focusColor,
+                          fontSize: isWidthAboveMinimum ? 25 : 15,
+                          fontWeight: FontWeight.w100,
+                        ),
                       ),
+                      _verifiedBadge(userInfo),
                       ...widget.widgetsAboveTapBars,
                     ],
                   ),
@@ -224,6 +226,16 @@ class _ProfilePageState extends State<ProfilePage> {
               children: [
                 Text(userInfo.name,
                     style: Theme.of(context).textTheme.displayMedium),
+                Row(
+                  children: [
+                    Text(
+                      '@${userInfo.userName}',
+                      style: const TextStyle(color: ColorManager.grey),
+                    ),
+                    _verifiedBadge(userInfo),
+                  ],
+                ),
+                const SizedBox(height: 5),
                 ReadMore(userInfo.bio, 4),
                 const SizedBox(height: 10),
                 Row(
@@ -235,6 +247,20 @@ class _ProfilePageState extends State<ProfilePage> {
         ],
       ),
     ];
+  }
+
+  Widget _verifiedBadge(UserPersonalInfo userInfo) {
+    final color = switch (userInfo.verifiedBadgeColor.toLowerCase()) {
+      'green' => ColorManager.primaryGreen,
+      'white' => ColorManager.white,
+      'golden' => const Color(0xFFFFD700),
+      _ => null,
+    };
+    if (color == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(start: 6),
+      child: Icon(Icons.verified, color: color, size: 19),
+    );
   }
 
   Row personalPhotoAndNumberInfo(UserPersonalInfo userInfo, double bodyHeight) {

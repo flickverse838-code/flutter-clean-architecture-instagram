@@ -4,6 +4,7 @@ import 'package:stalkbook/data/models/child_classes/post/story.dart';
 // ignore: must_be_immutable
 class UserPersonalInfo extends Equatable {
   String bio;
+  String verifiedBadgeColor;
   String email;
   String name;
   String profileImageUrl;
@@ -34,6 +35,7 @@ class UserPersonalInfo extends Equatable {
     this.channelId = "",
     this.deviceToken = "",
     this.bio = "",
+    this.verifiedBadgeColor = "",
     this.email = "",
     this.profileImageUrl = "",
     this.userName = "",
@@ -46,6 +48,7 @@ class UserPersonalInfo extends Equatable {
     return UserPersonalInfo(
       name: snap?["name"] ?? "",
       bio: snap?["bio"] ?? "",
+      verifiedBadgeColor: snap?["verifiedBadgeColor"] ?? "",
       email: snap?["email"] ?? "",
       profileImageUrl: snap?["profileImageUrl"] ?? "",
       userName: snap?["userName"] ?? "",
@@ -73,6 +76,7 @@ class UserPersonalInfo extends Equatable {
         'name': name,
         'userName': userName,
         'bio': bio,
+        'verifiedBadgeColor': verifiedBadgeColor,
         'email': email,
         'profileImageUrl': profileImageUrl,
         'charactersOfName': charactersOfName,
@@ -87,6 +91,7 @@ class UserPersonalInfo extends Equatable {
   @override
   List<Object?> get props => [
         bio,
+        verifiedBadgeColor,
         email,
         name,
         profileImageUrl,

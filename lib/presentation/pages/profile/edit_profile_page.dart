@@ -190,6 +190,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             userName: userNameController.text,
                             name: nameController.text,
                             bio: bioController.text,
+                            verifiedBadgeColor: userInfo.verifiedBadgeColor,
                             profileImageUrl: userInfo.profileImageUrl,
                             email: userInfo.email,
                             charactersOfName: charactersOfName,
