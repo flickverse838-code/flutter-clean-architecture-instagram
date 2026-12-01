@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:stalkbook/config/routes/app_routes.dart';
 import 'package:stalkbook/config/routes/customRoutes/hero_dialog_route.dart';
@@ -9,7 +9,10 @@ import 'package:stalkbook/core/resources/color_manager.dart';
 import 'package:stalkbook/core/resources/strings_manager.dart';
 import 'package:stalkbook/core/resources/styles_manager.dart';
 import 'package:stalkbook/core/utility/constant.dart';
+import 'package:stalkbook/core/utility/injector.dart';
 import 'package:stalkbook/data/models/child_classes/notification.dart';
+import 'package:stalkbook/presentation/cubit/firestoreUserInfoCubit/message/bloc/message_bloc.dart';
+import 'package:stalkbook/presentation/pages/messages/chatting_page.dart';
 import 'package:stalkbook/presentation/pages/profile/widgets/which_profile_page.dart';
 import 'package:stalkbook/presentation/widgets/global/custom_widgets/custom_network_image_display.dart';
 import 'package:stalkbook/presentation/widgets/global/custom_widgets/get_post_info.dart';
@@ -40,15 +43,42 @@ class _NotificationCardInfoState extends State<NotificationCardInfo> {
   }
 
   @override
+  void didUpdateWidget(covariant NotificationCardInfo oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.notificationInfo.personalProfileImageUrl !=
+        widget.notificationInfo.personalProfileImageUrl) {
+      profileImage = widget.notificationInfo.personalProfileImageUrl;
+      if (profileImage.isNotEmpty) {
+        precacheImage(NetworkImage(profileImage), context);
+      }
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    String reformatDate =
+    final reformatDate =
         DateReformat.oneDigitFormat(widget.notificationInfo.time);
-    List<String> hashOfUserName = hashUserName(widget.notificationInfo.text);
     return InkWell(
       onTap: () async {
-        await Go(context).push(
-            page: WhichProfilePage(userId: widget.notificationInfo.senderId),
-            withoutRoot: false);
+        if (widget.notificationInfo.isThatMessage) {
+          await Go(context).push(
+            page: BlocProvider<MessageBloc>(
+              create: (context) => injector<MessageBloc>(),
+              child: ChattingPage(
+                chatUid: widget.notificationInfo.chatId.isNotEmpty
+                    ? widget.notificationInfo.chatId
+                    : widget.notificationInfo.postId,
+                isThatGroup: widget.notificationInfo.isThatGroup,
+              ),
+            ),
+          );
+        } else if (widget.notificationInfo.isThatPost) {
+          await _openPost(context);
+        } else {
+          await Go(context).push(
+              page: WhichProfilePage(userId: widget.notificationInfo.senderId),
+              withoutRoot: false);
+        }
       },
       child: Padding(
         padding: EdgeInsetsDirectional.only(
@@ -65,7 +95,7 @@ class _NotificationCardInfoState extends State<NotificationCardInfo> {
               child: profileImage.isEmpty
                   ? Icon(
                       Icons.person,
-                      color: Theme.of(context).primaryColor,
+                      color: ColorManager.white,
                       size: 25,
                     )
                   : null,
@@ -74,40 +104,19 @@ class _NotificationCardInfoState extends State<NotificationCardInfo> {
             Expanded(
               child: Text.rich(
                 TextSpan(
-                  children: <TextSpan>[
+                  children: <InlineSpan>[
                     TextSpan(
                       text: "${widget.notificationInfo.personalUserName} ",
-                      style: Theme.of(context).textTheme.displayMedium,
+                      style: getMediumStyle(
+                          color: ColorManager.white, fontSize: 14),
                     ),
-                    if (hashOfUserName.isNotEmpty) ...[
-                      TextSpan(
-                        text: "${hashOfUserName[0]} ",
-                        style: Theme.of(context).textTheme.bodyLarge,
-                      ),
-                      TextSpan(
-                        text: "${hashOfUserName[1]} ",
-                        style: getNormalStyle(color: ColorManager.blue),
-                        recognizer: TapGestureRecognizer()
-                          ..onTap = () async {
-                            String userName =
-                                hashOfUserName[1].replaceAll('@', '');
-                            await Go(context).push(
-                                page: WhichProfilePage(userName: userName));
-                          },
-                      ),
-                      TextSpan(
-                        text: "${hashOfUserName[2]} ",
-                        style: Theme.of(context).textTheme.bodyLarge,
-                      ),
-                    ] else ...[
-                      TextSpan(
-                        text: "${widget.notificationInfo.text} ",
-                        style: Theme.of(context).textTheme.bodyLarge,
-                      ),
-                    ],
+                    TextSpan(
+                      text: "${widget.notificationInfo.text} ",
+                      style: getNormalStyle(color: ColorManager.white),
+                    ),
                     TextSpan(
                       text: reformatDate,
-                      style: Theme.of(context).textTheme.displayLarge,
+                      style: getNormalStyle(color: ColorManager.grey),
                     ),
                   ],
                 ),
@@ -118,28 +127,7 @@ class _NotificationCardInfoState extends State<NotificationCardInfo> {
                 widget.notificationInfo.postImageUrl.isNotEmpty)
               GestureDetector(
                 onTap: () {
-                  String appBarText;
-                  if (widget.notificationInfo.isThatPost &&
-                      widget.notificationInfo.isThatLike) {
-                    appBarText = StringsManager.post.tr;
-                  } else {
-                    appBarText = StringsManager.comments.tr;
-                  }
-                  if (isThatMobile) {
-                    Go(context).push(
-                        page: GetsPostInfoAndDisplay(
-                      postId: widget.notificationInfo.postId,
-                      appBarText: appBarText,
-                    ));
-                  } else {
-                    Navigator.of(context).push(HeroDialogRoute(
-                      builder: (context) => GetsPostInfoAndDisplay(
-                        postId: widget.notificationInfo.postId,
-                        appBarText: appBarText,
-                        fromHeroRoute: true,
-                      ),
-                    ));
-                  }
+                  _openPost(context);
                 },
                 child: NetworkDisplay(
                   url: widget.notificationInfo.postImageUrl,
@@ -155,14 +143,25 @@ class _NotificationCardInfoState extends State<NotificationCardInfo> {
     );
   }
 
-  List<String> hashUserName(String text) {
-    List<String> splitText = text.split(":");
-    if (splitText.length > 1 && splitText[1][1] == "@") {
-      List<String> hashName = splitText[1].split(" ");
-      if (hashName.isNotEmpty) {
-        return ["${splitText[0]}:", hashName[1], hashName[2]];
-      }
+  Future<void> _openPost(BuildContext context) async {
+    final appBarText = widget.notificationInfo.isThatLike
+        ? StringsManager.post.tr
+        : StringsManager.comments.tr;
+    if (isThatMobile) {
+      await Go(context).push(
+        page: GetsPostInfoAndDisplay(
+          postId: widget.notificationInfo.postId,
+          appBarText: appBarText,
+        ),
+      );
+    } else {
+      await Navigator.of(context).push(HeroDialogRoute(
+        builder: (context) => GetsPostInfoAndDisplay(
+          postId: widget.notificationInfo.postId,
+          appBarText: appBarText,
+          fromHeroRoute: true,
+        ),
+      ));
     }
-    return [];
   }
 }

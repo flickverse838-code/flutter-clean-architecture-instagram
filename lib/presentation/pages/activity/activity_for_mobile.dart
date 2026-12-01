@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:stalkbook/core/functions/toast_show.dart';
+import 'package:stalkbook/core/resources/color_manager.dart';
 import 'package:stalkbook/core/resources/strings_manager.dart';
 import 'package:stalkbook/core/resources/styles_manager.dart';
 import 'package:stalkbook/core/utility/constant.dart';
@@ -35,36 +36,85 @@ class _ActivityPageState extends State<ActivityPage> {
   Widget build(BuildContext context) {
     return isThatMobile
         ? Scaffold(
-            appBar: AppBar(title: Text(StringsManager.activity.tr)),
+            backgroundColor: ColorManager.black,
+            appBar: AppBar(
+              backgroundColor: ColorManager.black,
+              iconTheme: const IconThemeData(color: ColorManager.white),
+              title: Text(
+                'Notifications',
+                style: getMediumStyle(color: ColorManager.white, fontSize: 20),
+              ),
+            ),
             body: buildBody(context),
           )
         : buildBody(context);
   }
 
-  BlocBuilder<UserInfoCubit, UserInfoState> buildBody(BuildContext context) {
-    return BlocBuilder<UserInfoCubit, UserInfoState>(
-      bloc: UserInfoCubit.get(context)..getAllUnFollowersUsers(myPersonalInfo),
-      buildWhen: (previous, current) =>
-          (previous != current && current is CubitAllUnFollowersUserLoaded),
-      builder: (context, unFollowersState) {
-        return BlocBuilder<NotificationCubit, NotificationState>(
-          bloc: NotificationCubit.get(context)
-            ..getNotifications(userId: myPersonalId),
-          buildWhen: (previous, current) =>
-              (previous != current && current is NotificationLoaded),
-          builder: (context, notificationState) {
-            if (unFollowersState is CubitAllUnFollowersUserLoaded &&
-                notificationState is NotificationLoaded) {
-              return SingleChildScrollView(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (notificationState.notifications.isNotEmpty)
-                      _ShowNotifications(
-                        notifications: notificationState.notifications,
+  Widget buildBody(BuildContext context) {
+    return ColoredBox(
+      color: ColorManager.black,
+      child: BlocBuilder<UserInfoCubit, UserInfoState>(
+        bloc: UserInfoCubit.get(context)
+          ..getAllUnFollowersUsers(myPersonalInfo),
+        buildWhen: (previous, current) =>
+            previous != current && current is CubitAllUnFollowersUserLoaded,
+        builder: (context, unFollowersState) {
+          return BlocBuilder<NotificationCubit, NotificationState>(
+            bloc: NotificationCubit.get(context)
+              ..getNotifications(userId: myPersonalId),
+            buildWhen: (previous, current) =>
+                previous != current &&
+                (current is NotificationLoaded ||
+                    current is NotificationFailed),
+            builder: (context, notificationState) {
+              if (unFollowersState is CubitAllUnFollowersUserLoaded &&
+                  notificationState is NotificationLoaded) {
+                return SingleChildScrollView(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (notificationState.notifications.isNotEmpty)
+                        _ShowNotifications(
+                          notifications: notificationState.notifications,
+                        )
+                      else if (unFollowersState.usersInfo.isEmpty)
+                        Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: Text(
+                              StringsManager.noActivity.tr,
+                              style:
+                                  getNormalStyle(color: ColorManager.white),
+                            ),
+                          ),
+                        ),
+                      if (unFollowersState.usersInfo.isNotEmpty) ...[
+                        suggestionForYouText(context),
+                        ShowMeTheUsers(
+                          usersInfo: unFollowersState.usersInfo,
+                          showColorfulCircle: false,
+                          emptyText: StringsManager.noActivity.tr,
+                          isThatMyPersonalId: true,
+                        ),
+                      ],
+                    ],
+                  ),
+                );
+              } else if (notificationState is NotificationFailed &&
+                  unFollowersState is CubitAllUnFollowersUserLoaded) {
+                return SingleChildScrollView(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Text(
+                          StringsManager.somethingWrong.tr,
+                          style: getNormalStyle(color: ColorManager.white),
+                        ),
                       ),
-                    if (unFollowersState.usersInfo.isNotEmpty) ...[
                       suggestionForYouText(context),
                       ShowMeTheUsers(
                         usersInfo: unFollowersState.usersInfo,
@@ -73,47 +123,30 @@ class _ActivityPageState extends State<ActivityPage> {
                         isThatMyPersonalId: true,
                       ),
                     ],
-                  ],
-                ),
-              );
-            } else if (notificationState is NotificationFailed &&
-                unFollowersState is CubitAllUnFollowersUserLoaded) {
-              return SingleChildScrollView(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    suggestionForYouText(context),
-                    ShowMeTheUsers(
-                      usersInfo: unFollowersState.usersInfo,
-                      showColorfulCircle: false,
-                      emptyText: StringsManager.noActivity.tr,
-                      isThatMyPersonalId: true,
-                    ),
-                  ],
-                ),
-              );
-            } else if (unFollowersState is CubitGetUserInfoFailed &&
-                notificationState is NotificationLoaded) {
-              return SingleChildScrollView(
-                child: _ShowNotifications(
-                  notifications: notificationState.notifications,
-                ),
-              );
-            } else if (notificationState is NotificationFailed &&
-                unFollowersState is CubitGetUserInfoFailed) {
-              ToastShow.toast(notificationState.error);
-              return Center(
-                child: Text(
-                  StringsManager.somethingWrong.tr,
-                  style: getNormalStyle(color: Theme.of(context).focusColor),
-                ),
-              );
-            }
-            return const Center(child: ThineCircularProgress());
-          },
-        );
-      },
+                  ),
+                );
+              } else if (unFollowersState is CubitGetUserInfoFailed &&
+                  notificationState is NotificationLoaded) {
+                return SingleChildScrollView(
+                  child: _ShowNotifications(
+                    notifications: notificationState.notifications,
+                  ),
+                );
+              } else if (notificationState is NotificationFailed &&
+                  unFollowersState is CubitGetUserInfoFailed) {
+                ToastShow.toast(notificationState.error);
+                return Center(
+                  child: Text(
+                    StringsManager.somethingWrong.tr,
+                    style: getNormalStyle(color: ColorManager.white),
+                  ),
+                );
+              }
+              return const Center(child: ThineCircularProgress());
+            },
+          );
+        },
+      ),
     );
   }
 
@@ -129,27 +162,14 @@ class _ActivityPageState extends State<ActivityPage> {
   }
 }
 
-class _ShowNotifications extends StatefulWidget {
+class _ShowNotifications extends StatelessWidget {
   final List<CustomNotification> notifications;
 
   const _ShowNotifications({required this.notifications});
 
   @override
-  State<_ShowNotifications> createState() => _ShowNotificationsState();
-}
-
-class _ShowNotificationsState extends State<_ShowNotifications> {
-  late UserPersonalInfo myPersonalInfo;
-
-  @override
-  initState() {
-    myPersonalInfo = UserInfoCubit.getMyPersonalInfo(context);
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    if (widget.notifications.isNotEmpty) {
+    if (notifications.isNotEmpty) {
       return ListView.separated(
         shrinkWrap: true,
         primary: false,
@@ -158,10 +178,10 @@ class _ShowNotificationsState extends State<_ShowNotifications> {
         addRepaintBoundaries: false,
         itemBuilder: (context, index) {
           return NotificationCardInfo(
-              notificationInfo: widget.notifications[index]);
+              notificationInfo: notifications[index]);
         },
         separatorBuilder: (context, index) => const SizedBox(height: 10),
-        itemCount: widget.notifications.length,
+        itemCount: notifications.length,
       );
     } else {
       return Center(

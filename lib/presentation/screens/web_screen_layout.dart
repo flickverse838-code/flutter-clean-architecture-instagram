@@ -158,7 +158,7 @@ class _WebScreenLayoutState extends State<WebScreenLayout> {
                     const BoxConstraints.tightFor(height: 360, width: 500),
                 position: PopupMenuPosition.under,
                 elevation: 20,
-                color: Theme.of(context).splashColor,
+                color: ColorManager.black,
                 offset: const Offset(90, 12),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(5)),

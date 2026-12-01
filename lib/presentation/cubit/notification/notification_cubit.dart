@@ -25,6 +25,7 @@ class NotificationCubit extends Cubit<NotificationState> {
     await _getNotificationsUseCase
         .call(params: userId)
         .then((List<CustomNotification> notifications) {
+      notifications.sort((a, b) => b.time.compareTo(a.time));
       this.notifications = notifications;
       emit(NotificationLoaded(notifications: notifications));
     }).catchError((e) {

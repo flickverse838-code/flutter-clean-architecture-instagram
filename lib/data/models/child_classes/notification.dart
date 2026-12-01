@@ -10,6 +10,9 @@ class CustomNotification extends NotificationCheck {
   String postImageUrl;
   String personalProfileImageUrl;
   String senderName;
+  bool isThatMessage;
+  bool isThatGroup;
+  String chatId;
   CustomNotification({
     required this.text,
     required super.senderId,
@@ -23,6 +26,9 @@ class CustomNotification extends NotificationCheck {
     this.notificationUid = "",
     required this.personalProfileImageUrl,
     required this.senderName,
+    this.isThatMessage = false,
+    this.isThatGroup = false,
+    this.chatId = "",
   });
   static CustomNotification fromJson(Map<String, dynamic>? snap) {
     return CustomNotification(
@@ -38,6 +44,9 @@ class CustomNotification extends NotificationCheck {
       senderId: snap?["senderId"] ?? "",
       isThatLike: snap?["isThatLike"] ?? true,
       senderName: snap?["senderName"] ?? "",
+      isThatMessage: snap?["isThatMessage"] ?? false,
+      isThatGroup: snap?["isThatGroup"] ?? false,
+      chatId: snap?["chatId"] ?? "",
     );
   }
 
@@ -53,5 +62,8 @@ class CustomNotification extends NotificationCheck {
         "senderId": senderId,
         "isThatLike": isThatLike,
         "senderName": senderName,
+        "isThatMessage": isThatMessage,
+        "isThatGroup": isThatGroup,
+        "chatId": chatId,
       };
 }

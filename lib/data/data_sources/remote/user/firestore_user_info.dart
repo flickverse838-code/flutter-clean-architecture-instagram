@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:get/get.dart';
 import 'package:stalkbook/core/resources/strings_manager.dart';
 import 'package:stalkbook/data/data_sources/remote/notification/device_notification.dart';
+import 'package:stalkbook/data/models/child_classes/notification.dart';
 import 'package:stalkbook/data/models/parent_classes/without_sub_classes/message.dart';
 import 'package:stalkbook/data/models/child_classes/post/post.dart';
 import 'package:stalkbook/domain/entities/sender_info.dart';
@@ -65,7 +66,34 @@ class FireStoreUser {
     DocumentReference<Map<String, dynamic>> userCollection =
         _fireStoreUserCollection.doc(userId);
     if (userId != myPersonalId) {
-      userCollection.update({"numberOfNewMessages": FieldValue.increment(1)});
+      await userCollection.update({
+        "numberOfNewMessages": FieldValue.increment(1),
+        "numberOfNewNotifications": FieldValue.increment(1),
+      });
+      final senderInfo =
+          message.senderInfo ?? await getUserInfo(message.senderId);
+      final chatId =
+          message.isThatGroup ? message.chatOfGroupId : message.senderId;
+      final notification = CustomNotification(
+        text: "sent you a new message.",
+        senderId: message.senderId,
+        receiverId: userId,
+        postId: chatId,
+        isThatPost: false,
+        isThatLike: false,
+        isThatMessage: true,
+        isThatGroup: message.isThatGroup,
+        chatId: chatId,
+        time: message.datePublished,
+        personalUserName: senderInfo.userName,
+        personalProfileImageUrl: senderInfo.profileImageUrl,
+        senderName: senderInfo.userName,
+      );
+      final notificationRef =
+          await userCollection
+              .collection("notifications")
+              .add(notification.toMap());
+      await notificationRef.update({"notificationUid": notificationRef.id});
       UserPersonalInfo receiverInfo = await getUserInfo(userId);
       String token = receiverInfo.deviceToken;
       if (token.isNotEmpty) {
@@ -77,7 +105,7 @@ class FireStoreUser {
                     ? "Share with you a post"
                     : "Send message"));
         PushNotification detail = PushNotification(
-          title: message.senderInfo?.name ?? "A user",
+          title: senderInfo.name,
           body: body,
           deviceToken: token,
           isThatGroupChat: message.isThatGroup,
