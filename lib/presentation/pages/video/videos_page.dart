@@ -453,7 +453,7 @@ class _VerticalButtonsState extends State<_VerticalButtons> {
               )
             : const Icon(
                 Icons.favorite,
-                color: ColorManager.red,
+                color: ColorManager.primaryGreen,
                 size: 32,
               ),
         onTap: () {

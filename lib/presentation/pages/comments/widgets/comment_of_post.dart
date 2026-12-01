@@ -58,11 +58,14 @@ class _CommentsOfPostState extends State<CommentsOfPost> {
   }
 
   Widget buildForMobile() {
-    return Column(
-      children: [
-        commentsList(),
-        commentBox(),
-      ],
+    return ColoredBox(
+      color: ColorManager.black,
+      child: Column(
+        children: [
+          commentsList(),
+          commentBox(),
+        ],
+      ),
     );
   }
 
@@ -82,7 +85,9 @@ class _CommentsOfPostState extends State<CommentsOfPost> {
     ..getSpecificComments(postId: widget.postInfo.value.postUid);
 
   bool buildBlocWhen(CommentsInfoState previous, CommentsInfoState current) =>
-      previous != current && current is CubitCommentsInfoLoaded;
+      previous != current &&
+      (current is CubitCommentsInfoLoaded ||
+          current is CubitCommentsInfoFailed);
 
   Widget buildBloc(BuildContext context, CommentsInfoState state) {
     if (state is CubitCommentsInfoLoaded) {
@@ -114,39 +119,43 @@ class _CommentsOfPostState extends State<CommentsOfPost> {
   Widget commentsListView(List<Comment> commentsOfThePost) {
     return allComments.isEmpty && !widget.showImage
         ? noCommentText(context)
-        : SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.only(top: 5.0),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (widget.showImage) ...[
-                    CustomPostDisplay(
-                      playTheVideo: true,
-                      indexOfPost: 0,
-                      postsInfo: ValueNotifier([widget.postInfo.value]),
-                      postInfo: widget.postInfo,
-                      textController: widget.textController,
-                      selectedCommentInfo: widget.selectedCommentInfo,
-                    ),
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(
-                          start: 11.5, top: 5.0),
-                      child: Text(
-                        DateReformat.fullDigitsFormat(
-                            widget.postInfo.value.datePublished,
-                            widget.postInfo.value.datePublished),
-                        style: getNormalStyle(
-                            color: Theme.of(context).bottomAppBarTheme.color!),
+        : ColoredBox(
+            color: ColorManager.black,
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 5.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (widget.showImage) ...[
+                      CustomPostDisplay(
+                        playTheVideo: true,
+                        indexOfPost: 0,
+                        postsInfo: ValueNotifier([widget.postInfo.value]),
+                        postInfo: widget.postInfo,
+                        textController: widget.textController,
+                        selectedCommentInfo: widget.selectedCommentInfo,
                       ),
-                    ),
-                    const Divider(color: ColorManager.black26),
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(
+                            start: 11.5, top: 5.0),
+                        child: Text(
+                          DateReformat.fullDigitsFormat(
+                              widget.postInfo.value.datePublished,
+                              widget.postInfo.value.datePublished),
+                          style: getNormalStyle(
+                              color:
+                                  Theme.of(context).bottomAppBarTheme.color!),
+                        ),
+                      ),
+                      const Divider(color: ColorManager.darkGray),
+                    ],
+                    allComments.isNotEmpty
+                        ? buildComments(commentsOfThePost)
+                        : const SizedBox(),
                   ],
-                  allComments.isNotEmpty
-                      ? buildComments(commentsOfThePost)
-                      : const SizedBox(),
-                ],
+                ),
               ),
             ),
           );

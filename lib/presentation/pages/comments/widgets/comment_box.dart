@@ -79,7 +79,7 @@ class _CommentBoxState extends State<CommentBox> {
               Expanded(
                 child: TextFormField(
                   keyboardType: TextInputType.multiline,
-                  cursorColor: ColorManager.teal,
+                  cursorColor: ColorManager.primaryGreen,
                   focusNode: widget.currentFocus.value,
                   style: Theme.of(context).textTheme.bodyLarge,
                   maxLines: widget.expandCommentBox ? 1 : null,
@@ -119,7 +119,7 @@ class _CommentBoxState extends State<CommentBox> {
                   builder: (context, Comment? selectedComment, child) =>
                       InkWell(
                     onTap: () {
-                      if (widget.textController.text.isNotEmpty) {
+                      if (widget.textController.text.trim().isNotEmpty) {
                         postTheComment(
                             widget.userPersonalInfo, selectedComment);
                       }
@@ -127,9 +127,9 @@ class _CommentBoxState extends State<CommentBox> {
                     child: Text(
                       StringsManager.post.tr,
                       style: getNormalStyle(
-                          color: widget.textController.text.isNotEmpty
-                              ? ColorManager.blue
-                              : ColorManager.lightBlue),
+                          color: widget.textController.text.trim().isNotEmpty
+                              ? ColorManager.primaryGreen
+                              : ColorManager.grey),
                     ),
                   ),
                 ),
@@ -145,29 +145,40 @@ class _CommentBoxState extends State<CommentBox> {
       UserPersonalInfo myPersonalInfo, Comment? selectedComment) async {
     final whitespaceRE = RegExp(r"\s+");
     String textWithOneSpaces =
-        widget.textController.text.replaceAll(whitespaceRE, " ");
+        widget.textController.text.trim().replaceAll(whitespaceRE, " ");
+    if (textWithOneSpaces.isEmpty) return;
 
     if (selectedComment == null) {
       CommentsInfoCubit commentsInfoCubit =
           BlocProvider.of<CommentsInfoCubit>(context);
       await commentsInfoCubit.addComment(
           commentInfo: newCommentInfo(myPersonalInfo, textWithOneSpaces));
+      if (!mounted) return;
+      if (commentsInfoCubit.state is CubitCommentsInfoFailed) {
+        _showSubmitError(
+            (commentsInfoCubit.state as CubitCommentsInfoFailed).error);
+        return;
+      }
+
+      final addedComment = commentsInfoCubit.commentsOfThePost.first;
+      if (!widget.postInfo.value.comments.contains(addedComment.commentUid)) {
+        widget.postInfo.value.comments.add(addedComment.commentUid);
+      }
       widget.makeSelectedCommentNullable(true);
 
       /// Just to recount the number of comments in the previous page
-      if (widget.isThatCommentScreen) {
-        setState(() {
-          dynamic lastComment = widget.postInfo.value.comments.last;
-          widget.postInfo.value.comments.add(lastComment);
-        });
-      }
+      if (widget.isThatCommentScreen) setState(() {});
     } else {
       Comment replyInfo = newReplyInfo(
           selectedComment, myPersonalInfo.userId, textWithOneSpaces);
-      await ReplyInfoCubit.get(context)
-          .replyOnThisComment(replyInfo: replyInfo);
-      widget.makeSelectedCommentNullable(false);
+      final replyInfoCubit = ReplyInfoCubit.get(context);
+      await replyInfoCubit.replyOnThisComment(replyInfo: replyInfo);
       if (!mounted) return;
+      if (replyInfoCubit.state is CubitReplyInfoFailed) {
+        _showSubmitError((replyInfoCubit.state as CubitReplyInfoFailed).error);
+        return;
+      }
+      widget.makeSelectedCommentNullable(false);
       await PostCubit.get(context)
           .updatePostInfo(postInfo: widget.postInfo.value);
     }
@@ -176,6 +187,15 @@ class _CommentBoxState extends State<CommentBox> {
     BlocProvider.of<NotificationCubit>(context).createNotification(
         newNotification: createNotification(textWithOneSpaces, myPersonalInfo));
     setState(() {});
+  }
+
+  void _showSubmitError(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: ColorManager.darkGray,
+      ),
+    );
   }
 
   CustomNotification createNotification(

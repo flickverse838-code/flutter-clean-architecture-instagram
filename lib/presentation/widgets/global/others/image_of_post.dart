@@ -296,7 +296,7 @@ class _ImageOfPostState extends State<ImageOfPost>
                 padding: const EdgeInsets.only(top: 10),
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
-                    color: ColorManager.white),
+                    color: ColorManager.black),
                 child: buildNormalPostDisplay(bodyHeight))
             : SizedBox(
                 height: withOfScreen / 2,
@@ -328,7 +328,7 @@ class _ImageOfPostState extends State<ImageOfPost>
                         borderRadius: BorderRadius.only(
                             bottomRight: Radius.circular(5),
                             topRight: Radius.circular(5)),
-                        color: ColorManager.white,
+                        color: ColorManager.black,
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -338,7 +338,7 @@ class _ImageOfPostState extends State<ImageOfPost>
                             decoration: const BoxDecoration(
                               border: Border(
                                 bottom: BorderSide(
-                                    color: ColorManager.black38, width: 0.08),
+                                    color: ColorManager.darkGray, width: 0.5),
                               ),
                             ),
                             child: Padding(
@@ -360,7 +360,7 @@ class _ImageOfPostState extends State<ImageOfPost>
                             decoration: const BoxDecoration(
                               border: Border(
                                 top: BorderSide(
-                                    color: ColorManager.black38, width: 0.08),
+                                    color: ColorManager.darkGray, width: 0.5),
                               ),
                             ),
                             child: Padding(
@@ -447,7 +447,7 @@ class _ImageOfPostState extends State<ImageOfPost>
             )
           : const Icon(
               Icons.favorite,
-              color: Colors.red,
+              color: ColorManager.primaryGreen,
             ),
     );
   }
@@ -548,7 +548,7 @@ class _ImageOfPostState extends State<ImageOfPost>
               isAnimating: isHeartAnimation,
               duration: const Duration(milliseconds: 700),
               child: const Icon(Icons.favorite,
-                  color: ColorManager.white, size: 100),
+                  color: ColorManager.primaryGreen, size: 100),
               onEnd: () => setState(() => isHeartAnimation = false),
             ),
           ),

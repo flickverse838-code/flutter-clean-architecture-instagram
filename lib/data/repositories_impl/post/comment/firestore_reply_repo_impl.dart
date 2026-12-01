@@ -1,6 +1,8 @@
 import 'package:stalkbook/data/data_sources/remote/post/comment/firestore_comment.dart';
 import 'package:stalkbook/data/data_sources/remote/post/comment/firestore_reply.dart';
+import 'package:stalkbook/data/data_sources/remote/user/firestore_user_info.dart';
 import 'package:stalkbook/data/models/parent_classes/without_sub_classes/comment.dart';
+import 'package:stalkbook/data/models/parent_classes/without_sub_classes/user_personal_info.dart';
 import 'package:stalkbook/domain/repositories/post/comment/reply_repository.dart';
 
 class FireStoreRepliesRepositoryImpl implements FirestoreReplyRepository {
@@ -12,6 +14,9 @@ class FireStoreRepliesRepositoryImpl implements FirestoreReplyRepository {
 
       Comment theReplyInfo =
           await FireStoreReply.getReplyInfo(replyId: replyId);
+      UserPersonalInfo whoReplyInfo =
+          await FireStoreUser.getUserInfo(theReplyInfo.whoCommentId);
+      theReplyInfo.whoCommentInfo = whoReplyInfo;
       await FirestoreComment.putReplyOnThisComment(
           commentId: theReplyInfo.parentCommentId,
           replyId: theReplyInfo.commentUid);

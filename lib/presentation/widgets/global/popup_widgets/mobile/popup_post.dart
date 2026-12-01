@@ -217,7 +217,8 @@ class _PopupPostCardState extends State<PopupPostCard> {
         setState(() {
           loveStatusAnimation.value = const FadeAnimation(
               child:
-                  Icon(Icons.favorite, color: ColorManager.white, size: 100));
+                  Icon(Icons.favorite,
+                      color: ColorManager.primaryGreen, size: 100));
 
           BlocProvider.of<PostLikesCubit>(context).putLikeOnThisPost(
               postId: widget.postClickedInfo.postUid, userId: myPersonalId);
@@ -517,7 +518,7 @@ class _PopupPostCardState extends State<PopupPostCard> {
                 ? const Icon(
                     Icons.favorite,
                     size: 28,
-                    color: Colors.red,
+                    color: ColorManager.primaryGreen,
                   )
                 : Icon(
                     Icons.favorite_border,

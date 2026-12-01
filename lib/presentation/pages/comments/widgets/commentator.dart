@@ -293,6 +293,10 @@ class _CommentInfoState extends State<CommentInfo> {
 
   GestureDetector whoCommentUserName(
       BuildContext context, String hashTageOfUserName) {
+    final replyParts = hashTageOfUserName.split(" ");
+    final replyMention = replyParts.first;
+    final replyText =
+        replyParts.length > 1 ? replyParts.skip(1).join(" ") : "";
     return GestureDetector(
       onTap: () {
         Go(context).push(
@@ -301,30 +305,31 @@ class _CommentInfoState extends State<CommentInfo> {
       },
       child: Text.rich(
         TextSpan(
-          children: <TextSpan>[
+          children: <InlineSpan>[
             TextSpan(
               text: widget.commentInfo.whoCommentInfo!.userName,
               style: Theme.of(context).textTheme.bodyLarge,
             ),
+            ...verifiedBadgeSpans(),
             const TextSpan(
               text: '  ',
             ),
             if (widget.isThatReply)
               TextSpan(
-                text: hashTageOfUserName.split(" ")[0],
+                text: replyMention,
                 style: getNormalStyle(color: ColorManager.lightBlue),
                 recognizer: TapGestureRecognizer()
                   ..onTap = () async {
-                    List<String> hashTagName = hashTageOfUserName.split(" ");
-                    String userName = hashTagName[0].replaceAll('@', '');
+                    String userName = replyMention.replaceAll('@', '');
                     await Go(context)
                         .push(page: WhichProfilePage(userName: userName));
                   },
               ),
             TextSpan(
               style: TextStyle(color: Theme.of(context).focusColor),
-              text:
-                  " ${widget.isThatReply ? hashTageOfUserName.split(" ")[1] : hashTageOfUserName}",
+              text: widget.isThatReply
+                  ? (replyText.isEmpty ? "" : " $replyText")
+                  : " $hashTageOfUserName",
             )
           ],
         ),
@@ -332,11 +337,33 @@ class _CommentInfoState extends State<CommentInfo> {
     );
   }
 
+  List<InlineSpan> verifiedBadgeSpans() {
+    final color = switch (
+      widget.commentInfo.whoCommentInfo!.verifiedBadgeColor.toLowerCase()
+    ) {
+      'green' => ColorManager.primaryGreen,
+      'white' => ColorManager.white,
+      'golden' => const Color(0xFFFFD700),
+      _ => null,
+    };
+    if (color == null) return [];
+    return [
+      WidgetSpan(
+        alignment: PlaceholderAlignment.middle,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.only(start: 4, end: 2),
+          child: Icon(Icons.verified, color: color, size: 15),
+        ),
+      ),
+    ];
+  }
+
   Widget loveButton(bool isLiked, BuildContext context) {
     return GestureDetector(
       child: !isLiked
           ? const Icon(Icons.favorite_border, size: 15, color: Colors.grey)
-          : const Icon(Icons.favorite, size: 15, color: Colors.red),
+          : const Icon(Icons.favorite,
+              size: 15, color: ColorManager.primaryGreen),
       onTap: () {
         setState(() {
           if (isLiked) {
