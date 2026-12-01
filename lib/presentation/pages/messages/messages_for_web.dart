@@ -8,7 +8,6 @@ import 'package:stalkbook/core/utility/injector.dart';
 import 'package:stalkbook/data/models/parent_classes/without_sub_classes/user_personal_info.dart';
 import 'package:stalkbook/domain/entities/sender_info.dart';
 import 'package:stalkbook/presentation/cubit/firestoreUserInfoCubit/message/bloc/message_bloc.dart';
-import 'package:stalkbook/presentation/cubit/firestoreUserInfoCubit/user_info_cubit.dart';
 import 'package:stalkbook/presentation/pages/messages/widgets/chat_messages.dart';
 import 'package:stalkbook/presentation/pages/messages/widgets/list_of_messages.dart';
 import 'package:stalkbook/presentation/widgets/global/circle_avatar_image/circle_avatar_of_profile_image.dart';
@@ -24,7 +23,6 @@ class MessagesForWeb extends StatefulWidget {
 
 class _MessagesForWebState extends State<MessagesForWeb> {
   late UserPersonalInfo? selectedTextingUser;
-  late UserPersonalInfo myPersonalInfo;
   late SenderInfo senderInfo;
 
   @override
@@ -35,32 +33,34 @@ class _MessagesForWebState extends State<MessagesForWeb> {
           receiversInfo: [selectedTextingUser!],
           receiversIds: [selectedTextingUser!.userId]);
     }
-    myPersonalInfo = UserInfoCubit.getMyPersonalInfo(context);
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: SizedBox(
-        width: 950,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 20.0),
-          child: Container(
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: ColorManager.white,
-              border: Border.all(
-                color: ColorManager.lowOpacityGrey,
-                width: 1,
+    return ColoredBox(
+      color: ColorManager.black,
+      child: Center(
+        child: SizedBox(
+          width: 950,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 20.0),
+            child: Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: ColorManager.black,
+                border: Border.all(
+                  color: ColorManager.darkGray,
+                  width: 1,
+                ),
+                borderRadius: BorderRadius.circular(3),
               ),
-              borderRadius: BorderRadius.circular(3),
-            ),
-            child: Row(
-              children: [
-                messages(),
-                chatting(),
-              ],
+              child: Row(
+                children: [
+                  messages(),
+                  chatting(),
+                ],
+              ),
             ),
           ),
         ),
@@ -76,8 +76,8 @@ class _MessagesForWebState extends State<MessagesForWeb> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(
-              "There is no selected massage",
-              style: getMediumStyle(color: ColorManager.black),
+              "No chat selected",
+              style: getMediumStyle(color: ColorManager.white),
             ),
           ],
         ),
@@ -109,7 +109,7 @@ class _MessagesForWebState extends State<MessagesForWeb> {
       decoration: const BoxDecoration(
         border: Border(
           bottom: BorderSide(
-            color: ColorManager.lowOpacityGrey,
+            color: ColorManager.darkGray,
             width: 1.0,
           ),
         ),
@@ -153,7 +153,7 @@ class _MessagesForWebState extends State<MessagesForWeb> {
                       ),
                     ],
                     const SizedBox(width: 15),
-                    buildText(),
+                    Flexible(child: buildText()),
                   ],
                 ),
                 Row(
@@ -180,16 +180,43 @@ class _MessagesForWebState extends State<MessagesForWeb> {
     );
   }
 
-  Text buildText() {
+  Widget buildText() {
     bool isThatGroup = senderInfo.lastMessage?.isThatGroup ?? false;
     List<UserPersonalInfo> receiverInfo = senderInfo.receiversInfo!;
-    String text = isThatGroup
-        ? "${receiverInfo[0].name}, ${receiverInfo[1].name}${receiverInfo.length > 2 ? ", ..." : ""}"
-        : receiverInfo[0].name;
-    return Text(
-      text,
-      overflow: TextOverflow.ellipsis,
-      style: getNormalStyle(color: Theme.of(context).focusColor),
+    if (isThatGroup) {
+      return Text(
+        "${receiverInfo[0].name}, ${receiverInfo[1].name}${receiverInfo.length > 2 ? ", ..." : ""}",
+        overflow: TextOverflow.ellipsis,
+        style: getNormalStyle(color: Theme.of(context).focusColor),
+      );
+    }
+
+    final user = receiverInfo.first;
+    return Row(
+      children: [
+        Flexible(
+          child: Text(
+            '@${user.userName}',
+            overflow: TextOverflow.ellipsis,
+            style: getNormalStyle(color: Theme.of(context).focusColor),
+          ),
+        ),
+        _verifiedBadge(user),
+      ],
+    );
+  }
+
+  Widget _verifiedBadge(UserPersonalInfo user) {
+    final color = switch (user.verifiedBadgeColor.toLowerCase()) {
+      'green' => ColorManager.primaryGreen,
+      'white' => ColorManager.white,
+      'golden' => const Color(0xFFFFD700),
+      _ => null,
+    };
+    if (color == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(start: 5),
+      child: Icon(Icons.verified, color: color, size: 16),
     );
   }
 
@@ -199,7 +226,7 @@ class _MessagesForWebState extends State<MessagesForWeb> {
       decoration: const BoxDecoration(
         border: Border(
           right: BorderSide(
-            color: ColorManager.lowOpacityGrey,
+            color: ColorManager.darkGray,
             width: 1.0,
           ),
         ),
@@ -235,14 +262,14 @@ class _MessagesForWebState extends State<MessagesForWeb> {
       decoration: const BoxDecoration(
         border: Border(
           bottom: BorderSide(
-            color: ColorManager.lowOpacityGrey,
+            color: ColorManager.darkGray,
             width: 1.0,
           ),
         ),
       ),
       child: Center(
-        child: Text(myPersonalInfo.userName,
-            style: getMediumStyle(color: ColorManager.black, fontSize: 17)),
+        child: Text('Messages',
+            style: getMediumStyle(color: ColorManager.white, fontSize: 17)),
       ),
     );
   }

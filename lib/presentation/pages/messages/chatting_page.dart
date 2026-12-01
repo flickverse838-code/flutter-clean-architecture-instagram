@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:stalkbook/config/routes/app_routes.dart';
 import 'package:stalkbook/core/functions/toast_show.dart';
+import 'package:stalkbook/core/resources/color_manager.dart';
 import 'package:stalkbook/core/resources/strings_manager.dart';
 import 'package:stalkbook/core/utility/constant.dart';
 import 'package:stalkbook/data/models/parent_classes/without_sub_classes/message.dart';
@@ -57,9 +58,14 @@ class _ChattingPageState extends State<ChattingPage>
           ToastShow.toast(state.error);
 
           return Scaffold(
-              body: Center(child: Text(StringsManager.somethingWrong.tr)));
+            backgroundColor: ColorManager.black,
+            body: Center(child: Text(StringsManager.somethingWrong.tr)),
+          );
         } else {
-          return const Scaffold(body: ThineCircularProgress());
+          return const Scaffold(
+            backgroundColor: ColorManager.black,
+            body: ThineCircularProgress(),
+          );
         }
       },
     );
@@ -67,6 +73,7 @@ class _ChattingPageState extends State<ChattingPage>
 
   Scaffold scaffold(SenderInfo messageDetails) {
     return Scaffold(
+      backgroundColor: ColorManager.black,
       appBar: isThatMobile
           ? CustomAppBar.chattingAppBar(messageDetails.receiversInfo!, context)
           : null,
@@ -83,9 +90,10 @@ class _ChattingPageState extends State<ChattingPage>
 
   Widget buildBodyForWeb(SenderInfo messageDetails) {
     return Column(
+      mainAxisSize: MainAxisSize.max,
       children: [
         buildUserInfo(messageDetails.receiversInfo![0]),
-        ChatMessages(messageDetails: messageDetails)
+        Expanded(child: ChatMessages(messageDetails: messageDetails))
       ],
     );
   }

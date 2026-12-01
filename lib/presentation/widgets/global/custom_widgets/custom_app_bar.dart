@@ -135,7 +135,7 @@ class CustomAppBar {
     length = length >= 3 ? 3 : length;
     return AppBar(
       iconTheme: IconThemeData(color: Theme.of(context).focusColor),
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: ColorManager.black,
       title: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
@@ -153,15 +153,16 @@ class CustomAppBar {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                ...List.generate(1, (index) {
-                  return Text(
-                    "${usersInfo[index].name}${length > 1 ? ", ..." : ""}",
-                    style: TextStyle(
-                        color: Theme.of(context).focusColor,
-                        fontSize: 16,
-                        fontWeight: FontWeight.normal),
-                  );
-                }),
+                Text(
+                  length > 1
+                      ? "${usersInfo[0].name}, ..."
+                      : "@${usersInfo[0].userName}",
+                  style: TextStyle(
+                      color: Theme.of(context).focusColor,
+                      fontSize: 16,
+                      fontWeight: FontWeight.normal),
+                ),
+                if (length == 1) _verifiedBadge(usersInfo[0]),
               ],
             ),
           ],
@@ -198,6 +199,20 @@ class CustomAppBar {
         ),
         const SizedBox(width: 15),
       ],
+    );
+  }
+
+  static Widget _verifiedBadge(UserPersonalInfo userInfo) {
+    final color = switch (userInfo.verifiedBadgeColor.toLowerCase()) {
+      'green' => ColorManager.primaryGreen,
+      'white' => ColorManager.white,
+      'golden' => const Color(0xFFFFD700),
+      _ => null,
+    };
+    if (color == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(start: 5),
+      child: Icon(Icons.verified, color: color, size: 16),
     );
   }
 

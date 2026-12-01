@@ -46,8 +46,7 @@ class ChatMessages extends StatefulWidget {
   State<ChatMessages> createState() => _ChatMessagesState();
 }
 
-class _ChatMessagesState extends State<ChatMessages>
-    with TickerProviderStateMixin {
+class _ChatMessagesState extends State<ChatMessages> {
   final ValueNotifier<List<Message>> globalMessagesInfo = ValueNotifier([]);
   final ValueNotifier<int?> indexOfGarbageMessage = ValueNotifier(null);
   final ValueNotifier<Message?> deleteThisMessage = ValueNotifier(null);
@@ -62,8 +61,6 @@ class _ChatMessagesState extends State<ChatMessages>
   final reLoad = ValueNotifier(false);
   late List<UserPersonalInfo> receiversInfo;
   final records = ValueNotifier('');
-  late AnimationController _colorAnimationController;
-  late Animation _colorTween;
   late UserPersonalInfo myPersonalInfo;
   String senderIdForGroup = "";
   String profileImageOfSender = "";
@@ -89,7 +86,6 @@ class _ChatMessagesState extends State<ChatMessages>
 
   @override
   void dispose() {
-    _colorAnimationController.dispose();
     indexOfGarbageMessage.dispose();
     deleteThisMessage.dispose();
     newMessageInfo.dispose();
@@ -109,14 +105,6 @@ class _ChatMessagesState extends State<ChatMessages>
   @override
   void initState() {
     resetValues();
-    _colorAnimationController = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 1),
-    );
-    _colorTween = ColorTween(
-      begin: Colors.purple,
-      end: Colors.blue,
-    ).animate(_colorAnimationController);
     super.initState();
   }
 
@@ -261,7 +249,9 @@ class _ChatMessagesState extends State<ChatMessages>
     BuildContext context,
   ) {
     return Stack(
+      fit: StackFit.expand,
       children: [
+        const ColoredBox(color: ColorManager.black),
         Padding(
           padding: const EdgeInsetsDirectional.only(
             end: 10,
@@ -286,7 +276,9 @@ class _ChatMessagesState extends State<ChatMessages>
     BuildContext context,
   ) {
     return Stack(
+      fit: StackFit.expand,
       children: [
+        const ColoredBox(color: ColorManager.black),
         Padding(
           padding: EdgeInsetsDirectional.only(
             end: 10,
@@ -513,10 +505,10 @@ class _ChatMessagesState extends State<ChatMessages>
       child: Container(
         decoration: BoxDecoration(
           color: messageInfo.isThatPost
-              ? (Theme.of(context).textTheme.titleMedium?.color)
+              ? ColorManager.surface
               : (isThatMe
-                    ? _colorTween.value
-                    : Theme.of(context).textTheme.titleMedium?.color),
+                    ? ColorManager.primaryGreen
+                    : ColorManager.surface),
           borderRadius: BorderRadiusDirectional.only(
             bottomStart: Radius.circular(isThatMe ? 24 : 0),
             bottomEnd: Radius.circular(isThatMe ? 0 : 24),
@@ -568,12 +560,12 @@ class _ChatMessagesState extends State<ChatMessages>
     return Container(
       decoration: BoxDecoration(
         color: isThatMe
-            ? Theme.of(context).textTheme.titleMedium?.color
-            : ColorManager.white,
+            ? ColorManager.primaryGreen
+            : ColorManager.surface,
         borderRadius: const BorderRadiusDirectional.all(Radius.circular(25)),
         border: isThatMe
             ? null
-            : Border.all(color: ColorManager.lowOpacityGrey),
+            : Border.all(color: ColorManager.darkGray),
       ),
       clipBehavior: Clip.antiAliasWithSaveLayer,
       padding: !messageInfo.isThatImage
@@ -631,11 +623,8 @@ class _ChatMessagesState extends State<ChatMessages>
 
   Text textMessage(String message, bool isThatMe) {
     TextStyle style = isThatMe
-        ? getNormalStyle(color: ColorManager.white)
-        : getNormalStyle(color: Theme.of(context).focusColor);
-    style = isThatMobile
-        ? style
-        : getNormalStyle(color: Theme.of(context).focusColor);
+        ? getNormalStyle(color: ColorManager.black)
+        : getNormalStyle(color: ColorManager.white);
     return Text(message, style: style);
   }
 
@@ -653,13 +642,13 @@ class _ChatMessagesState extends State<ChatMessages>
     children: [
       Align(
         alignment: Alignment.bottomCenter,
-        child: Container(height: 25, color: Theme.of(context).primaryColor),
+        child: Container(height: 25, color: ColorManager.black),
       ),
       Align(
         alignment: Alignment.bottomCenter,
         child: Container(
           decoration: BoxDecoration(
-            color: Theme.of(context).primaryColor,
+            color: ColorManager.veryDarkGray,
             borderRadius: BorderRadius.circular(35),
           ),
           height: 50,
@@ -681,13 +670,13 @@ class _ChatMessagesState extends State<ChatMessages>
       alignment: Alignment.bottomCenter,
       child: Container(
         height: 70,
-        color: Theme.of(context).primaryColor,
+        color: ColorManager.black,
         child: Center(
           child: Container(
             decoration: BoxDecoration(
-              color: Theme.of(context).primaryColor,
+              color: ColorManager.veryDarkGray,
               borderRadius: BorderRadius.circular(35),
-              border: Border.all(color: Colors.grey[300]!, width: 1),
+              border: Border.all(color: ColorManager.darkGray, width: 1),
             ),
             height: 50,
             padding: const EdgeInsetsDirectional.only(start: 10, end: 10),
@@ -711,7 +700,7 @@ class _ChatMessagesState extends State<ChatMessages>
         const Icon(
           Icons.favorite_border_rounded,
           size: 27,
-          color: ColorManager.black,
+          color: ColorManager.primaryGreen,
         ),
         const SizedBox(width: 10),
         messageTextField(),
@@ -731,7 +720,7 @@ class _ChatMessagesState extends State<ChatMessages>
                       const Icon(
                         Icons.favorite_border_rounded,
                         size: 27,
-                        color: ColorManager.black,
+                        color: ColorManager.primaryGreen,
                       ),
                     ],
                   ),
@@ -781,7 +770,7 @@ class _ChatMessagesState extends State<ChatMessages>
 
                             return Container(
                               height: 45,
-                              color: Theme.of(context).primaryColor,
+                              color: ColorManager.veryDarkGray,
                               width: double.infinity,
                               child: Padding(
                                 padding: const EdgeInsetsDirectional.only(
@@ -797,7 +786,7 @@ class _ChatMessagesState extends State<ChatMessages>
                                     Text(
                                       StringsManager.reply.tr,
                                       style: getBoldStyle(
-                                        color: Theme.of(context).focusColor,
+                                        color: ColorManager.white,
                                         fontSize: 15,
                                       ),
                                     ),
@@ -840,7 +829,7 @@ class _ChatMessagesState extends State<ChatMessages>
                                         child: Text(
                                           StringsManager.unSend.tr,
                                           style: getBoldStyle(
-                                            color: Theme.of(context).focusColor,
+                                            color: ColorManager.primaryGreen,
                                             fontSize: 15,
                                           ),
                                         ),
@@ -1001,9 +990,9 @@ class _ChatMessagesState extends State<ChatMessages>
             valueListenable: _textController,
             builder: (context, TextEditingController textValue, child) =>
                 TextFormField(
-                  style: Theme.of(context).textTheme.bodyLarge,
+                  style: getNormalStyle(color: ColorManager.white),
                   keyboardType: TextInputType.multiline,
-                  cursorColor: ColorManager.teal,
+                  cursorColor: ColorManager.primaryGreen,
                   maxLines: null,
                   decoration: InputDecoration.collapsed(
                     hintText: StringsManager.messageP.tr,
@@ -1061,8 +1050,8 @@ class _ChatMessagesState extends State<ChatMessages>
                   StringsManager.send.tr,
                   style: getMediumStyle(
                     color: textValue.text.isNotEmpty
-                        ? const Color.fromARGB(255, 33, 150, 243)
-                        : const Color.fromARGB(255, 147, 198, 246),
+                        ? ColorManager.primaryGreen
+                        : ColorManager.grey,
                   ),
                 ),
               ),

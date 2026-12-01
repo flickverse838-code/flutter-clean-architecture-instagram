@@ -59,8 +59,11 @@ class _ListOfMessagesState extends State<ListOfMessages> {
   Widget build(BuildContext context) {
     return SizedBox(
       height: double.maxFinite,
-      child: CustomSmartRefresh(
-          onRefreshData: onRefreshData, child: buildBlocBuilder()),
+      child: ColoredBox(
+        color: ColorManager.black,
+        child: CustomSmartRefresh(
+            onRefreshData: onRefreshData, child: buildBlocBuilder()),
+      ),
     );
   }
 
@@ -78,21 +81,16 @@ class _ListOfMessagesState extends State<ListOfMessages> {
           previous != current && current is CubitGettingChatUsersInfoLoaded,
       builder: (context, state) {
         if (state is CubitGettingChatUsersInfoLoaded) {
-          bool isThatUserExist = false;
-          if (widget.additionalUser != null) {
-            state.usersInfo.where((element) {
-              bool isUserExist = ((element.receiversIds
-                          ?.contains(widget.additionalUser?.userId)) ??
+          List<SenderInfo> usersInfo = List<SenderInfo>.of(state.usersInfo);
+          final additionalUser = widget.additionalUser;
+          final hasExistingChat = additionalUser != null &&
+              usersInfo.any((chat) =>
+                  (chat.receiversIds?.contains(additionalUser.userId) ??
                       false) &&
-                  !(element.lastMessage?.isThatGroup ?? true);
-              if (!isUserExist) isThatUserExist = true;
-              return true;
-            }).toList();
-          }
-          List<SenderInfo> usersInfo = state.usersInfo;
-          if (!isThatUserExist && widget.additionalUser != null) {
+                  !(chat.lastMessage?.isThatGroup ?? false));
+          if (additionalUser != null && !hasExistingChat) {
             SenderInfo senderInfo =
-                SenderInfo(receiversInfo: [widget.additionalUser!]);
+                SenderInfo(receiversInfo: [additionalUser]);
             usersInfo.add(senderInfo);
           }
           if (usersInfo.isEmpty) {
@@ -208,6 +206,13 @@ class _ListOfMessagesState extends State<ListOfMessages> {
                                       getNormalStyle(color: ColorManager.grey)),
                             ],
                           ),
+                        ] else ...[
+                          Text(
+                            'Start a conversation',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: getNormalStyle(color: ColorManager.grey),
+                          ),
                         ],
                       ],
                     ),
@@ -221,16 +226,46 @@ class _ListOfMessagesState extends State<ListOfMessages> {
             const SizedBox(height: 20));
   }
 
-  Text buildText(List<SenderInfo> usersInfo, int index, BuildContext context) {
+  Widget buildText(
+      List<SenderInfo> usersInfo, int index, BuildContext context) {
     bool isThatGroup = usersInfo[index].lastMessage?.isThatGroup ?? false;
     List<UserPersonalInfo> receiverInfo = usersInfo[index].receiversInfo!;
-    String text = isThatGroup
-        ? "${receiverInfo[0].name}, ${receiverInfo[1].name}${receiverInfo.length > 2 ? ", ..." : ""}"
-        : receiverInfo[0].name;
-    return Text(
-      text,
-      overflow: TextOverflow.ellipsis,
-      style: getNormalStyle(color: Theme.of(context).focusColor),
+    if (isThatGroup) {
+      final text =
+          "${receiverInfo[0].name}, ${receiverInfo[1].name}${receiverInfo.length > 2 ? ", ..." : ""}";
+      return Text(
+        text,
+        overflow: TextOverflow.ellipsis,
+        style: getNormalStyle(color: Theme.of(context).focusColor),
+      );
+    }
+
+    final user = receiverInfo.first;
+    return Row(
+      children: [
+        Flexible(
+          child: Text(
+            '@${user.userName}',
+            overflow: TextOverflow.ellipsis,
+            style: getNormalStyle(color: Theme.of(context).focusColor),
+          ),
+        ),
+        _verifiedBadge(user),
+      ],
+    );
+  }
+
+  Widget _verifiedBadge(UserPersonalInfo user) {
+    final color = switch (user.verifiedBadgeColor.toLowerCase()) {
+      'green' => ColorManager.primaryGreen,
+      'white' => ColorManager.white,
+      'golden' => const Color(0xFFFFD700),
+      _ => null,
+    };
+    if (color == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(start: 5),
+      child: Icon(Icons.verified, color: color, size: 16),
     );
   }
 }
