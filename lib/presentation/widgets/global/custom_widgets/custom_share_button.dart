@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:instagram/core/functions/date_of_now.dart';
-import 'package:instagram/core/resources/color_manager.dart';
-import 'package:instagram/core/utility/constant.dart';
-import 'package:instagram/data/models/parent_classes/without_sub_classes/message.dart';
-import 'package:instagram/data/models/child_classes/post/post.dart';
-import 'package:instagram/data/models/parent_classes/without_sub_classes/user_personal_info.dart';
-import 'package:instagram/presentation/cubit/firestoreUserInfoCubit/message/cubit/message_cubit.dart';
-import 'package:instagram/presentation/cubit/firestoreUserInfoCubit/user_info_cubit.dart';
-import 'package:instagram/presentation/widgets/global/custom_widgets/custom_circulars_progress.dart';
+import 'package:stalkbook/core/functions/date_of_now.dart';
+import 'package:stalkbook/core/resources/color_manager.dart';
+import 'package:stalkbook/core/utility/constant.dart';
+import 'package:stalkbook/data/models/parent_classes/without_sub_classes/message.dart';
+import 'package:stalkbook/data/models/child_classes/post/post.dart';
+import 'package:stalkbook/data/models/parent_classes/without_sub_classes/user_personal_info.dart';
+import 'package:stalkbook/presentation/cubit/firestoreUserInfoCubit/message/cubit/message_cubit.dart';
+import 'package:stalkbook/presentation/cubit/firestoreUserInfoCubit/user_info_cubit.dart';
+import 'package:stalkbook/presentation/widgets/global/custom_widgets/custom_circulars_progress.dart';
 
 class CustomShareButton extends StatefulWidget {
   final Post postInfo;

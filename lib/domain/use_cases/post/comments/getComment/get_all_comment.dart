@@ -1,6 +1,6 @@
-import 'package:instagram/core/use_case/use_case.dart';
-import 'package:instagram/data/models/parent_classes/without_sub_classes/comment.dart';
-import 'package:instagram/domain/repositories/post/comment/comment_repository.dart';
+import 'package:stalkbook/core/use_case/use_case.dart';
+import 'package:stalkbook/data/models/parent_classes/without_sub_classes/comment.dart';
+import 'package:stalkbook/domain/repositories/post/comment/comment_repository.dart';
 
 class GetSpecificCommentsUseCase implements UseCase<List<Comment>, String> {
   final FirestoreCommentRepository _getAllCommentsRepository;

@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Instagram</string>
+	<string>StalkBook</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>instagram</string>
+	<string>StalkBook</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -28,11 +28,11 @@
 	<true/>
 	<!-- TODO(ahmed): reword these three, apple shows them in the permission dialog and reviews them -->
 	<key>NSCameraUsageDescription</key>
-	<string>Instagram needs the camera to take the photos and videos you post.</string>
+	<string>StalkBook needs the camera to take the photos and videos you post.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Instagram needs the microphone to record sound with your videos.</string>
+	<string>StalkBook needs the microphone to record sound with your videos.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Instagram needs your photo library to pick the photos and videos you post.</string>
+	<string>StalkBook needs your photo library to pick the photos and videos you post.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

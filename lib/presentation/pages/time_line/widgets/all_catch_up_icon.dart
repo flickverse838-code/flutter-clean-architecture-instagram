@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:instagram/core/resources/assets_manager.dart';
-import 'package:instagram/core/resources/color_manager.dart';
-import 'package:instagram/core/resources/strings_manager.dart';
+import 'package:stalkbook/core/resources/assets_manager.dart';
+import 'package:stalkbook/core/resources/color_manager.dart';
+import 'package:stalkbook/core/resources/strings_manager.dart';
 
 class AllCatchUpIcon extends StatelessWidget {
   const AllCatchUpIcon({

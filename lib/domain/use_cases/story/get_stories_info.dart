@@ -1,6 +1,6 @@
-import 'package:instagram/core/use_case/use_case.dart';
-import 'package:instagram/data/models/parent_classes/without_sub_classes/user_personal_info.dart';
-import 'package:instagram/domain/repositories/story_repository.dart';
+import 'package:stalkbook/core/use_case/use_case.dart';
+import 'package:stalkbook/data/models/parent_classes/without_sub_classes/user_personal_info.dart';
+import 'package:stalkbook/domain/repositories/story_repository.dart';
 
 class GetStoriesInfoUseCase
     implements UseCase<List<UserPersonalInfo>, List<dynamic>> {

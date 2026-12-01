@@ -1,100 +1,110 @@
 import 'package:flutter/material.dart';
-import 'package:instagram/core/resources/color_manager.dart';
-import 'package:instagram/core/resources/font_manager.dart';
-import 'package:instagram/core/resources/styles_manager.dart';
-import 'package:instagram/core/utility/constant.dart';
+import 'package:stalkbook/core/resources/color_manager.dart';
+import 'package:stalkbook/core/resources/font_manager.dart';
+import 'package:stalkbook/core/resources/styles_manager.dart';
 
 class AppTheme {
   static ThemeData get light {
     return ThemeData(
-      primaryColor: ColorManager.white,
-      primaryColorLight: ColorManager.lightGrey,
-      primarySwatch: Colors.grey,
-      hintColor: ColorManager.lowOpacityGrey,
-      shadowColor: ColorManager.veryLowOpacityGrey,
-      focusColor: ColorManager.black,
-      disabledColor: ColorManager.black54,
-      dialogTheme: DialogThemeData(backgroundColor: ColorManager.black87),
-      hoverColor:
-          isThatMobile ? ColorManager.black45 : ColorManager.transparent,
-      tabBarTheme: TabBarThemeData(indicatorColor: ColorManager.black38),
-      dividerColor: ColorManager.black12,
-      cardColor: ColorManager.lightBlack,
-      scaffoldBackgroundColor:
-          isThatMobile ? ColorManager.white : ColorManager.customGreyForWeb,
-      iconTheme: const IconThemeData(color: ColorManager.black38),
-      chipTheme:
-          const ChipThemeData(backgroundColor: ColorManager.veryLowOpacityGrey),
-      highlightColor: ColorManager.lowOpacityGrey,
-      canvasColor: ColorManager.transparent,
-      splashColor: ColorManager.white,
-      appBarTheme: AppBarTheme(
-        elevation: 0,
-        backgroundColor: ColorManager.white,
-        shadowColor: ColorManager.lowOpacityGrey,
-        iconTheme: const IconThemeData(color: ColorManager.black),
-        titleTextStyle:
-            getNormalStyle(fontSize: FontSize.s16, color: ColorManager.black),
+      colorScheme: const ColorScheme.dark(
+        primary: ColorManager.primaryGreen,
+        onPrimary: ColorManager.black,
+        secondary: ColorManager.primaryGreen,
+        onSecondary: ColorManager.black,
+        tertiary: ColorManager.primaryGreen,
+        onTertiary: ColorManager.black,
+        surface: ColorManager.surface,
+        onSurface: ColorManager.white,
+        surfaceVariant: ColorManager.surface,
+        onSurfaceVariant: ColorManager.white,
+        outline: ColorManager.surface,
+        outlineVariant: ColorManager.surface,
+        error: ColorManager.primaryGreen,
+        onError: ColorManager.black,
+        inverseSurface: ColorManager.white,
+        onInverseSurface: ColorManager.black,
+        inversePrimary: ColorManager.primaryGreen,
+        surfaceTint: ColorManager.surface,
       ),
-      textTheme: TextTheme(
-        bodyLarge: getNormalStyle(color: ColorManager.black),
-        bodyMedium: getNormalStyle(color: ColorManager.imageGrey),
-        bodySmall: getNormalStyle(color: ColorManager.grey),
-        displayLarge: getNormalStyle(color: ColorManager.grey, fontSize: 15),
-        displayMedium: getBoldStyle(color: ColorManager.black, fontSize: 15),
-        displaySmall: getMediumStyle(color: ColorManager.black, fontSize: 15),
-        headlineSmall: getNormalStyle(color: ColorManager.shimmerLightGrey),
-        titleLarge: getNormalStyle(color: Colors.white),
-        titleSmall: getNormalStyle(color: ColorManager.darkWhite),
-        titleMedium: getNormalStyle(color: ColorManager.lightGrey),
-      ),
-      bottomAppBarTheme:
-          const BottomAppBarThemeData(color: ColorManager.black26),
-    );
-  }
-
-  static ThemeData get dark {
-    return ThemeData(
-      primaryColor: ColorManager.black,
-      primaryColorLight: ColorManager.black54,
-      primarySwatch: Colors.grey,
-      hintColor: ColorManager.darkGray,
-      shadowColor: ColorManager.darkGray,
+      primaryColor: ColorManager.primaryGreen,
+      primaryColorLight: ColorManager.primaryGreen,
+      hintColor: ColorManager.white,
+      shadowColor: ColorManager.black,
       focusColor: ColorManager.white,
-      dialogTheme: DialogThemeData(backgroundColor: ColorManager.white),
-      highlightColor: ColorManager.grey,
-      hoverColor: isThatMobile ? ColorManager.grey : ColorManager.transparent,
-      tabBarTheme: TabBarThemeData(indicatorColor: ColorManager.grey),
-      dividerColor: ColorManager.grey,
-      iconTheme: const IconThemeData(color: ColorManager.white),
-      chipTheme:
-          const ChipThemeData(backgroundColor: ColorManager.lightDarkGray),
-      cardColor: ColorManager.darkGray,
-      disabledColor: ColorManager.white,
+      disabledColor: ColorManager.surface,
+      dialogTheme: const DialogThemeData(
+        backgroundColor: ColorManager.surface,
+        surfaceTintColor: ColorManager.surface,
+      ),
+      hoverColor: ColorManager.surface,
+      tabBarTheme:
+          const TabBarThemeData(indicatorColor: ColorManager.primaryGreen),
+      dividerColor: ColorManager.surface,
+      cardColor: ColorManager.surface,
       scaffoldBackgroundColor: ColorManager.black,
-      canvasColor: ColorManager.transparent,
-      splashColor: ColorManager.darkGray,
+      iconTheme: const IconThemeData(color: ColorManager.white),
+      chipTheme: const ChipThemeData(
+        backgroundColor: ColorManager.surface,
+        labelStyle: TextStyle(color: ColorManager.white),
+      ),
+      highlightColor: ColorManager.surface,
+      canvasColor: ColorManager.black,
+      splashColor: const Color(0x3300FF41),
       appBarTheme: AppBarTheme(
         elevation: 0,
-        iconTheme: const IconThemeData(color: ColorManager.white),
         backgroundColor: ColorManager.black,
-        shadowColor: ColorManager.lowOpacityGrey,
+        surfaceTintColor: ColorManager.black,
+        shadowColor: ColorManager.black,
+        iconTheme: const IconThemeData(color: ColorManager.white),
         titleTextStyle:
             getNormalStyle(fontSize: FontSize.s16, color: ColorManager.white),
       ),
       textTheme: TextTheme(
         bodyLarge: getNormalStyle(color: ColorManager.white),
-        bodyMedium: getNormalStyle(color: ColorManager.darkGray),
-        bodySmall: getNormalStyle(color: ColorManager.lightGrey),
-        displayLarge: getNormalStyle(color: ColorManager.grey, fontSize: 15),
+        bodyMedium: getNormalStyle(color: ColorManager.white),
+        bodySmall: getNormalStyle(color: ColorManager.white),
+        displayLarge: getNormalStyle(color: ColorManager.white, fontSize: 15),
         displayMedium: getBoldStyle(color: ColorManager.white, fontSize: 15),
         displaySmall: getMediumStyle(color: ColorManager.white, fontSize: 15),
-        headlineSmall: getNormalStyle(color: Colors.grey[500]!),
-        titleLarge: getNormalStyle(color: ColorManager.shimmerDarkGrey),
-        titleSmall: getNormalStyle(color: ColorManager.darkGray),
-        titleMedium: getNormalStyle(color: ColorManager.darkGray),
+        headlineSmall: getNormalStyle(color: ColorManager.white),
+        titleLarge: getNormalStyle(color: ColorManager.white),
+        titleSmall: getNormalStyle(color: ColorManager.white),
+        titleMedium: getNormalStyle(color: ColorManager.white),
       ),
-      bottomAppBarTheme: const BottomAppBarThemeData(color: ColorManager.grey),
+      bottomAppBarTheme:
+          const BottomAppBarThemeData(color: ColorManager.black),
+      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+        backgroundColor: ColorManager.black,
+        selectedItemColor: ColorManager.primaryGreen,
+        unselectedItemColor: ColorManager.white,
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: ColorManager.primaryGreen,
+          foregroundColor: ColorManager.black,
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: ColorManager.primaryGreen,
+          foregroundColor: ColorManager.black,
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          backgroundColor: ColorManager.primaryGreen,
+          foregroundColor: ColorManager.black,
+          side: const BorderSide(color: ColorManager.primaryGreen),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          backgroundColor: ColorManager.primaryGreen,
+          foregroundColor: ColorManager.black,
+        ),
+      ),
     );
   }
+
+  static ThemeData get dark => light;
 }

@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
-import 'package:instagram/core/functions/toast_show.dart';
-import 'package:instagram/core/resources/strings_manager.dart';
-import 'package:instagram/core/utility/constant.dart';
-import 'package:instagram/core/utility/injector.dart';
-import 'package:instagram/domain/entities/registered_user.dart';
-import 'package:instagram/presentation/cubit/firebaseAuthCubit/firebase_auth_cubit.dart';
-import 'package:instagram/presentation/pages/register/widgets/get_my_user_info.dart';
-import 'package:instagram/presentation/pages/register/widgets/register_widgets.dart';
-import 'package:instagram/presentation/widgets/global/custom_widgets/custom_elevated_button.dart';
+import 'package:stalkbook/core/functions/toast_show.dart';
+import 'package:stalkbook/core/resources/strings_manager.dart';
+import 'package:stalkbook/core/utility/constant.dart';
+import 'package:stalkbook/core/utility/injector.dart';
+import 'package:stalkbook/domain/entities/registered_user.dart';
+import 'package:stalkbook/presentation/cubit/firebaseAuthCubit/firebase_auth_cubit.dart';
+import 'package:stalkbook/presentation/pages/register/widgets/get_my_user_info.dart';
+import 'package:stalkbook/presentation/pages/register/widgets/register_widgets.dart';
+import 'package:stalkbook/presentation/widgets/global/custom_widgets/custom_elevated_button.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginPage extends StatefulWidget {

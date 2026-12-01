@@ -1,5 +1,5 @@
-import 'package:instagram/domain/entities/specific_users_info.dart';
-import 'package:instagram/core/use_case/use_case.dart';
+import 'package:stalkbook/domain/entities/specific_users_info.dart';
+import 'package:stalkbook/core/use_case/use_case.dart';
 import '../../../repositories/user_repository.dart';
 
 class GetFollowersAndFollowingsUseCase

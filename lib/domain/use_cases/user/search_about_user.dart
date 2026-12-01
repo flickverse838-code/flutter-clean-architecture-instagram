@@ -1,6 +1,6 @@
-import 'package:instagram/core/use_case/use_case.dart';
-import 'package:instagram/data/models/parent_classes/without_sub_classes/user_personal_info.dart';
-import 'package:instagram/domain/repositories/user_repository.dart';
+import 'package:stalkbook/core/use_case/use_case.dart';
+import 'package:stalkbook/data/models/parent_classes/without_sub_classes/user_personal_info.dart';
+import 'package:stalkbook/domain/repositories/user_repository.dart';
 
 class SearchAboutUserUseCase
     implements StreamUseCaseTwoParams<List<UserPersonalInfo>, String, bool> {

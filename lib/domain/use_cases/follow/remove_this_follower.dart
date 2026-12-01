@@ -1,5 +1,5 @@
-import 'package:instagram/core/use_case/use_case.dart';
-import 'package:instagram/domain/repositories/user_repository.dart';
+import 'package:stalkbook/core/use_case/use_case.dart';
+import 'package:stalkbook/domain/repositories/user_repository.dart';
 
 class UnFollowThisUserUseCase
     implements UseCaseTwoParams<void, String, String> {

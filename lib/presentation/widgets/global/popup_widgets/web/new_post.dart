@@ -5,18 +5,18 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:instagram/data/models/parent_classes/without_sub_classes/selected_byte.dart';
-import 'package:instagram/core/functions/blur_hash.dart';
-import 'package:instagram/core/functions/date_of_now.dart';
-import 'package:instagram/core/resources/color_manager.dart';
-import 'package:instagram/core/resources/styles_manager.dart';
-import 'package:instagram/data/models/child_classes/post/post.dart';
-import 'package:instagram/data/models/parent_classes/without_sub_classes/user_personal_info.dart';
-import 'package:instagram/presentation/cubit/firestoreUserInfoCubit/user_info_cubit.dart';
-import 'package:instagram/presentation/cubit/postInfoCubit/post_cubit.dart';
-import 'package:instagram/presentation/customPackages/crop_image/crop_image.dart';
-import 'package:instagram/presentation/pages/time_line/widgets/points_scroll_bar.dart';
-import 'package:instagram/presentation/widgets/global/custom_widgets/custom_circulars_progress.dart';
+import 'package:stalkbook/data/models/parent_classes/without_sub_classes/selected_byte.dart';
+import 'package:stalkbook/core/functions/blur_hash.dart';
+import 'package:stalkbook/core/functions/date_of_now.dart';
+import 'package:stalkbook/core/resources/color_manager.dart';
+import 'package:stalkbook/core/resources/styles_manager.dart';
+import 'package:stalkbook/data/models/child_classes/post/post.dart';
+import 'package:stalkbook/data/models/parent_classes/without_sub_classes/user_personal_info.dart';
+import 'package:stalkbook/presentation/cubit/firestoreUserInfoCubit/user_info_cubit.dart';
+import 'package:stalkbook/presentation/cubit/postInfoCubit/post_cubit.dart';
+import 'package:stalkbook/presentation/customPackages/crop_image/crop_image.dart';
+import 'package:stalkbook/presentation/pages/time_line/widgets/points_scroll_bar.dart';
+import 'package:stalkbook/presentation/widgets/global/custom_widgets/custom_circulars_progress.dart';
 
 /// [PopupNewPost] it's not clean yet.
 

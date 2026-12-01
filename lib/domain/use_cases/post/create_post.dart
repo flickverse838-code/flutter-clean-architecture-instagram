@@ -1,7 +1,7 @@
 import 'dart:typed_data';
-import 'package:instagram/data/models/parent_classes/without_sub_classes/selected_byte.dart';
-import 'package:instagram/data/models/child_classes/post/post.dart';
-import 'package:instagram/core/use_case/use_case.dart';
+import 'package:stalkbook/data/models/parent_classes/without_sub_classes/selected_byte.dart';
+import 'package:stalkbook/data/models/child_classes/post/post.dart';
+import 'package:stalkbook/core/use_case/use_case.dart';
 import '../../repositories/post/post_repository.dart';
 
 class CreatePostUseCase

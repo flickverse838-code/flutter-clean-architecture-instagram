@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:instagram/config/routes/customRoutes/hero_dialog_route.dart';
-import 'package:instagram/core/resources/color_manager.dart';
-import 'package:instagram/core/utility/constant.dart';
-import 'package:instagram/data/models/child_classes/post/post.dart';
-import 'package:instagram/presentation/widgets/global/others/play_this_video.dart';
-import 'package:instagram/presentation/widgets/global/custom_widgets/custom_network_image_display.dart';
-import 'package:instagram/presentation/widgets/global/others/image_of_post.dart';
-import 'package:instagram/presentation/widgets/global/popup_widgets/mobile/popup_post.dart';
+import 'package:stalkbook/config/routes/customRoutes/hero_dialog_route.dart';
+import 'package:stalkbook/core/resources/color_manager.dart';
+import 'package:stalkbook/core/utility/constant.dart';
+import 'package:stalkbook/data/models/child_classes/post/post.dart';
+import 'package:stalkbook/presentation/widgets/global/others/play_this_video.dart';
+import 'package:stalkbook/presentation/widgets/global/custom_widgets/custom_network_image_display.dart';
+import 'package:stalkbook/presentation/widgets/global/others/image_of_post.dart';
+import 'package:stalkbook/presentation/widgets/global/popup_widgets/mobile/popup_post.dart';
 
 class CustomGridViewDisplay extends StatefulWidget {
   final Post postClickedInfo;

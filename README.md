@@ -1,6 +1,6 @@
-# flutter-clean-architecture-instagram
+# StalkBook
 
-Instagram clean architecture using Flutter and Firebase ( frontend & backend ) with almost all functionalities
+StalkBook clean architecture using Flutter and Firebase (frontend & backend) with almost all functionalities
 
 ## 🚀 My Next Big Project 
 [Algorithm Visualizer](https://github.com/AhmedAbdoElhawary/flutter-algorithm-visualizer)

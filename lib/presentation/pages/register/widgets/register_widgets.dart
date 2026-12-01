@@ -3,14 +3,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:instagram/core/resources/assets_manager.dart';
-import 'package:instagram/core/resources/color_manager.dart';
-import 'package:instagram/core/resources/strings_manager.dart';
-import 'package:instagram/core/resources/styles_manager.dart';
-import 'package:instagram/core/utility/constant.dart';
-import 'package:instagram/presentation/cubit/firebaseAuthCubit/firebase_auth_cubit.dart';
-import 'package:instagram/presentation/pages/register/sign_up_page.dart';
-import 'package:instagram/presentation/widgets/global/custom_widgets/custom_text_field.dart';
+import 'package:stalkbook/core/resources/assets_manager.dart';
+import 'package:stalkbook/core/resources/color_manager.dart';
+import 'package:stalkbook/core/resources/strings_manager.dart';
+import 'package:stalkbook/core/resources/styles_manager.dart';
+import 'package:stalkbook/core/utility/constant.dart';
+import 'package:stalkbook/core/widgets/svg_pictures.dart';
+import 'package:stalkbook/presentation/cubit/firebaseAuthCubit/firebase_auth_cubit.dart';
+import 'package:stalkbook/presentation/pages/register/sign_up_page.dart';
+import 'package:stalkbook/presentation/widgets/global/custom_widgets/custom_text_field.dart';
 
 class RegisterWidgets extends StatefulWidget {
   final TextEditingController emailController;
@@ -99,14 +100,7 @@ class _SignUpPageState extends State<RegisterWidgets> {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (!widget.isThatLogIn) const Spacer(),
-          SvgPicture.asset(
-            IconsAssets.instagramLogo,
-            colorFilter: ColorFilter.mode(
-              Theme.of(context).focusColor,
-              BlendMode.srcIn,
-            ),
-            height: 50,
-          ),
+          const AppLogo(size: 140),
           const SizedBox(height: 30),
           _EmailTextFields(
             hint: StringsManager.email.tr,

@@ -1,6 +1,6 @@
-import 'package:instagram/core/use_case/use_case.dart';
-import 'package:instagram/domain/entities/sender_info.dart';
-import 'package:instagram/domain/repositories/user_repository.dart';
+import 'package:stalkbook/core/use_case/use_case.dart';
+import 'package:stalkbook/domain/entities/sender_info.dart';
+import 'package:stalkbook/domain/repositories/user_repository.dart';
 
 class GetSpecificChatInfo
     implements UseCaseTwoParams<SenderInfo, String, bool> {

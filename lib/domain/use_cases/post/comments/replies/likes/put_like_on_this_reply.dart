@@ -1,5 +1,5 @@
-import 'package:instagram/core/use_case/use_case.dart';
-import 'package:instagram/domain/repositories/post/comment/reply_repository.dart';
+import 'package:stalkbook/core/use_case/use_case.dart';
+import 'package:stalkbook/domain/repositories/post/comment/reply_repository.dart';
 
 class PutLikeOnThisReplyUseCase
     implements UseCaseTwoParams<void, String, String> {

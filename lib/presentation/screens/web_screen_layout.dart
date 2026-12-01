@@ -2,27 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:instagram/config/routes/customRoutes/hero_dialog_route.dart';
-import 'package:instagram/core/resources/assets_manager.dart';
-import 'package:instagram/core/resources/color_manager.dart';
-import 'package:instagram/core/resources/styles_manager.dart';
-import 'package:instagram/core/utility/constant.dart';
-import 'package:instagram/core/utility/injector.dart';
-import 'package:instagram/core/widgets/svg_pictures.dart';
-import 'package:instagram/data/models/child_classes/notification.dart';
-import 'package:instagram/data/models/parent_classes/without_sub_classes/user_personal_info.dart';
-import 'package:instagram/presentation/cubit/firebaseAuthCubit/firebase_auth_cubit.dart';
-import 'package:instagram/presentation/cubit/notification/notification_cubit.dart';
-import 'package:instagram/presentation/cubit/postInfoCubit/post_cubit.dart';
-import 'package:instagram/presentation/pages/messages/messages_for_web.dart';
-import 'package:instagram/presentation/pages/profile/personal_profile_page.dart';
-import 'package:instagram/presentation/pages/register/login_page.dart';
-import 'package:instagram/presentation/pages/shop/shop_page.dart';
-import 'package:instagram/presentation/pages/time_line/all_user_time_line/all_users_time_line.dart';
-import 'package:instagram/presentation/pages/time_line/my_own_time_line/home_page.dart';
-import 'package:instagram/presentation/widgets/global/screens_w.dart';
-import 'package:instagram/presentation/widgets/global/others/notification_card_info.dart';
-import 'package:instagram/presentation/widgets/global/popup_widgets/web/new_post.dart';
+import 'package:stalkbook/config/routes/customRoutes/hero_dialog_route.dart';
+import 'package:stalkbook/core/resources/assets_manager.dart';
+import 'package:stalkbook/core/resources/color_manager.dart';
+import 'package:stalkbook/core/resources/styles_manager.dart';
+import 'package:stalkbook/core/utility/constant.dart';
+import 'package:stalkbook/core/utility/injector.dart';
+import 'package:stalkbook/core/widgets/svg_pictures.dart';
+import 'package:stalkbook/data/models/child_classes/notification.dart';
+import 'package:stalkbook/data/models/parent_classes/without_sub_classes/user_personal_info.dart';
+import 'package:stalkbook/presentation/cubit/firebaseAuthCubit/firebase_auth_cubit.dart';
+import 'package:stalkbook/presentation/cubit/notification/notification_cubit.dart';
+import 'package:stalkbook/presentation/cubit/postInfoCubit/post_cubit.dart';
+import 'package:stalkbook/presentation/pages/messages/messages_for_web.dart';
+import 'package:stalkbook/presentation/pages/profile/personal_profile_page.dart';
+import 'package:stalkbook/presentation/pages/register/login_page.dart';
+import 'package:stalkbook/presentation/pages/shop/shop_page.dart';
+import 'package:stalkbook/presentation/pages/time_line/all_user_time_line/all_users_time_line.dart';
+import 'package:stalkbook/presentation/pages/time_line/my_own_time_line/home_page.dart';
+import 'package:stalkbook/presentation/widgets/global/screens_w.dart';
+import 'package:stalkbook/presentation/widgets/global/others/notification_card_info.dart';
+import 'package:stalkbook/presentation/widgets/global/popup_widgets/web/new_post.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 int pageOfController = 0;
@@ -116,7 +116,7 @@ class _WebScreenLayoutState extends State<WebScreenLayout> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const SizedBox(width: 5),
-              const InstagramLogo(),
+              const AppLogo(),
               const Expanded(child: SizedBox(width: 1)),
               Column(
                 children: [

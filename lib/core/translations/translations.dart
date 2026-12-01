@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:instagram/core/translations/langs/ar.dart';
-import 'package:instagram/core/translations/langs/en.dart';
+import 'package:stalkbook/core/translations/langs/ar.dart';
+import 'package:stalkbook/core/translations/langs/en.dart';
 
 class Translation extends Translations {
   @override

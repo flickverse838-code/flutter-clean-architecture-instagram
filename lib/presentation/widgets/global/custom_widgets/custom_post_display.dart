@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:instagram/core/translations/app_lang.dart';
-import 'package:instagram/data/models/child_classes/post/post.dart';
-import 'package:instagram/data/models/parent_classes/without_sub_classes/comment.dart';
-import 'package:instagram/presentation/pages/time_line/widgets/read_more_text.dart';
-import 'package:instagram/presentation/widgets/global/others/count_of_likes.dart';
-import 'package:instagram/presentation/widgets/global/others/image_of_post.dart';
+import 'package:stalkbook/core/translations/app_lang.dart';
+import 'package:stalkbook/data/models/child_classes/post/post.dart';
+import 'package:stalkbook/data/models/parent_classes/without_sub_classes/comment.dart';
+import 'package:stalkbook/presentation/pages/time_line/widgets/read_more_text.dart';
+import 'package:stalkbook/presentation/widgets/global/others/count_of_likes.dart';
+import 'package:stalkbook/presentation/widgets/global/others/image_of_post.dart';
 
 class CustomPostDisplay extends StatefulWidget {
   final ValueNotifier<Post> postInfo;

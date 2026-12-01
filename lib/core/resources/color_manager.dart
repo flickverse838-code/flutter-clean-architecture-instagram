@@ -15,6 +15,8 @@ class ColorManager {
   static const Color imageGrey = Color(0xFFE1E1E1);
 
   static const Color black = Color(0xff000000);
+  static const Color primaryGreen = Color(0xff00FF41);
+  static const Color surface = Color(0xff0A0F0A);
   static const Color black87 = Color(0xdd000000);
   static const Color black54 = Color(0x8a000000);
   static const Color black26 = Color(0x42000000);

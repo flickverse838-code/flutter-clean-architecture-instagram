@@ -1,5 +1,5 @@
-name: instagram
-description: A new Flutter project.
+name: stalkbook
+description: StalkBook
 
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -101,9 +101,9 @@ dev_dependencies:
 flutter_icons:
   android: true
   ios: true
-  image_path: "assets/icons/instagram.png"
-  adaptive_icon_background: "#ffffff"
-  adaptive_icon_foreground: "assets/icons/play_store_512.png"
+  image_path: "assets/icons/stalkbook_logo.png"
+  adaptive_icon_background: "#000000"
+  adaptive_icon_foreground: "assets/icons/stalkbook_logo.png"
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

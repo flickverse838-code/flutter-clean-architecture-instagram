@@ -1,9 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:get/get.dart';
-import 'package:instagram/core/resources/strings_manager.dart';
-import 'package:instagram/data/data_sources/remote/user/firestore_user_info.dart';
-import 'package:instagram/data/models/parent_classes/without_sub_classes/comment.dart';
-import 'package:instagram/data/models/parent_classes/without_sub_classes/user_personal_info.dart';
+import 'package:stalkbook/core/resources/strings_manager.dart';
+import 'package:stalkbook/data/data_sources/remote/user/firestore_user_info.dart';
+import 'package:stalkbook/data/models/parent_classes/without_sub_classes/comment.dart';
+import 'package:stalkbook/data/models/parent_classes/without_sub_classes/user_personal_info.dart';
 
 class FireStoreReply {
   static final _fireStoreReplyCollection =

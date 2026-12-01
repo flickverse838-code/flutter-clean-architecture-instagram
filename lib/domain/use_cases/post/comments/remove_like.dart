@@ -1,5 +1,5 @@
-import 'package:instagram/core/use_case/use_case.dart';
-import 'package:instagram/domain/repositories/post/comment/comment_repository.dart';
+import 'package:stalkbook/core/use_case/use_case.dart';
+import 'package:stalkbook/domain/repositories/post/comment/comment_repository.dart';
 
 class RemoveLikeOnThisCommentUseCase
     implements UseCaseTwoParams<void, String, String> {

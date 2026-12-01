@@ -1,6 +1,6 @@
-import 'package:instagram/core/use_case/use_case.dart';
-import 'package:instagram/data/models/parent_classes/without_sub_classes/message.dart';
-import 'package:instagram/domain/repositories/group_message.dart';
+import 'package:stalkbook/core/use_case/use_case.dart';
+import 'package:stalkbook/data/models/parent_classes/without_sub_classes/message.dart';
+import 'package:stalkbook/domain/repositories/group_message.dart';
 
 class DeleteMessageForGroupChatUseCase
     implements UseCaseThreeParams<void, String, Message, Message?> {

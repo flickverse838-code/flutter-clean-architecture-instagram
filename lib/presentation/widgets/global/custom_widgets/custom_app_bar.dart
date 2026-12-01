@@ -2,29 +2,29 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:instagram/config/routes/app_routes.dart';
-import 'package:instagram/core/utility/constant.dart';
-import 'package:instagram/core/widgets/svg_pictures.dart';
-import 'package:instagram/core/resources/assets_manager.dart';
-import 'package:instagram/core/resources/styles_manager.dart';
-import 'package:instagram/core/utility/injector.dart';
-import 'package:instagram/data/models/parent_classes/without_sub_classes/user_personal_info.dart';
-import 'package:instagram/presentation/cubit/firestoreUserInfoCubit/user_info_cubit.dart';
-import 'package:instagram/presentation/cubit/firestoreUserInfoCubit/users_info_cubit.dart';
-import 'package:instagram/presentation/cubit/firestoreUserInfoCubit/users_info_reel_time/users_info_reel_time_bloc.dart';
-import 'package:instagram/presentation/pages/activity/activity_for_mobile.dart';
-import 'package:instagram/presentation/pages/messages/messages_page_for_mobile.dart';
-import 'package:instagram/presentation/pages/messages/wait_call_page.dart';
-import 'package:instagram/presentation/widgets/global/circle_avatar_image/circle_avatar_of_profile_image.dart';
-import 'package:instagram/presentation/widgets/global/custom_widgets/custom_gallery_display.dart';
+import 'package:stalkbook/config/routes/app_routes.dart';
+import 'package:stalkbook/core/utility/constant.dart';
+import 'package:stalkbook/core/widgets/svg_pictures.dart';
+import 'package:stalkbook/core/resources/assets_manager.dart';
+import 'package:stalkbook/core/resources/styles_manager.dart';
+import 'package:stalkbook/core/utility/injector.dart';
+import 'package:stalkbook/data/models/parent_classes/without_sub_classes/user_personal_info.dart';
+import 'package:stalkbook/presentation/cubit/firestoreUserInfoCubit/user_info_cubit.dart';
+import 'package:stalkbook/presentation/cubit/firestoreUserInfoCubit/users_info_cubit.dart';
+import 'package:stalkbook/presentation/cubit/firestoreUserInfoCubit/users_info_reel_time/users_info_reel_time_bloc.dart';
+import 'package:stalkbook/presentation/pages/activity/activity_for_mobile.dart';
+import 'package:stalkbook/presentation/pages/messages/messages_page_for_mobile.dart';
+import 'package:stalkbook/presentation/pages/messages/wait_call_page.dart';
+import 'package:stalkbook/presentation/widgets/global/circle_avatar_image/circle_avatar_of_profile_image.dart';
+import 'package:stalkbook/presentation/widgets/global/custom_widgets/custom_gallery_display.dart';
 
 class CustomAppBar {
   static AppBar basicAppBar(BuildContext context) {
     return AppBar(
-      backgroundColor: Theme.of(context).primaryColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       centerTitle: false,
       iconTheme: IconThemeData(color: Theme.of(context).focusColor),
-      title: const InstagramLogo(),
+      title: const AppLogo(),
       actions: [
         _addList(context),
         _favoriteButton(context),
@@ -134,7 +134,7 @@ class CustomAppBar {
     length = length >= 3 ? 3 : length;
     return AppBar(
       iconTheme: IconThemeData(color: Theme.of(context).focusColor),
-      backgroundColor: Theme.of(context).primaryColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       title: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
@@ -228,13 +228,13 @@ class CustomAppBar {
   }
 
   static AppBar oneTitleAppBar(BuildContext context, String text,
-      {bool logoOfInstagram = false}) {
+      {bool logoOfStalkBook = false}) {
     return AppBar(
       backgroundColor: Theme.of(context).primaryColor,
       centerTitle: false,
       iconTheme: IconThemeData(color: Theme.of(context).focusColor),
-      title: logoOfInstagram
-          ? const InstagramLogo()
+      title: logoOfStalkBook
+          ? const AppLogo()
           : Text(
               text,
               style: getMediumStyle(
