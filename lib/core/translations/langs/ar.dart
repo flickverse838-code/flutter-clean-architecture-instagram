@@ -1,4 +1,6 @@
 const Map<String, String> ar = {
+  "home": "الرئيسية",
+  "profile": "الملف الشخصي",
   "less": "أقل",
   "reel": "ريل",
   "like": "إعجاب",

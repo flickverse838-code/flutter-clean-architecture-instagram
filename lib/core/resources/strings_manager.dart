@@ -1,4 +1,6 @@
 class StringsManager {
+  static const String home = "home";
+  static const String profile = "profile";
   static const String less = "less";
   static const String reel = "reel";
   static const String reels = "reels";

@@ -1,4 +1,6 @@
 const Map<String, String> en = {
+  "home": "Home",
+  "profile": "Profile",
   "less": "less",
   "reel": "Reel",
   "like": "Like",
