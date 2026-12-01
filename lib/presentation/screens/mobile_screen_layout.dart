@@ -8,10 +8,11 @@ import 'package:stalkbook/core/resources/color_manager.dart';
 import 'package:stalkbook/core/resources/strings_manager.dart';
 import 'package:stalkbook/core/utility/injector.dart';
 import 'package:stalkbook/presentation/cubit/postInfoCubit/post_cubit.dart';
+import 'package:stalkbook/presentation/pages/activity/activity_for_mobile.dart';
+import 'package:stalkbook/presentation/pages/messages/messages_page_for_mobile.dart';
 import 'package:stalkbook/presentation/pages/profile/personal_profile_page.dart';
 import 'package:stalkbook/presentation/pages/time_line/all_user_time_line/all_users_time_line.dart';
 import 'package:stalkbook/presentation/pages/time_line/my_own_time_line/home_page.dart';
-import 'package:stalkbook/presentation/pages/video/videos_page.dart';
 import 'package:stalkbook/presentation/widgets/global/custom_widgets/custom_gallery_display.dart';
 
 class MobileScreenLayout extends StatefulWidget {
@@ -65,8 +66,12 @@ class _MobileScreenLayoutState extends State<MobileScreenLayout> {
                     StringsManager.post.tr,
                   ),
                   navigationBarItem(
-                    Icons.video_library_outlined,
-                    StringsManager.reels.tr,
+                    Icons.chat_bubble_outline,
+                    "Messages",
+                  ),
+                  navigationBarItem(
+                    Icons.favorite_border,
+                    "Notifications",
                   ),
                   navigationBarItem(
                     Icons.person_outline_rounded,
@@ -88,7 +93,9 @@ class _MobileScreenLayoutState extends State<MobileScreenLayout> {
                 case 2:
                   return const CupertinoPageScaffold(child: SizedBox.shrink());
                 case 3:
-                  return videoPage(value);
+                  return messagesPage();
+                case 4:
+                  return notificationsPage();
                 default:
                   return personalProfilePage();
               }
@@ -111,13 +118,15 @@ class _MobileScreenLayoutState extends State<MobileScreenLayout> {
         ),
       );
 
-  Widget videoPage(bool value) => CupertinoTabView(
-      builder: (context) => CupertinoPageScaffold(
-            child: BlocProvider<PostCubit>(
-              create: (context) => injector<PostCubit>(),
-              child: VideosPage(stopVideo: playMainReelVideos),
-            ),
-          ));
+  CupertinoTabView messagesPage() => CupertinoTabView(
+        builder: (context) =>
+            const CupertinoPageScaffold(child: MessagesPageForMobile()),
+      );
+
+  CupertinoTabView notificationsPage() => CupertinoTabView(
+        builder: (context) =>
+            const CupertinoPageScaffold(child: ActivityPage()),
+      );
 
   Widget homePage() => CupertinoTabView(
         builder: (context) => CupertinoPageScaffold(

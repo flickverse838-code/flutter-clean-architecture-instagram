@@ -15,6 +15,7 @@ import 'package:stalkbook/presentation/cubit/firebaseAuthCubit/firebase_auth_cub
 import 'package:stalkbook/presentation/cubit/notification/notification_cubit.dart';
 import 'package:stalkbook/presentation/cubit/postInfoCubit/post_cubit.dart';
 import 'package:stalkbook/presentation/pages/messages/messages_for_web.dart';
+import 'package:stalkbook/presentation/pages/activity/activity_for_mobile.dart';
 import 'package:stalkbook/presentation/pages/profile/personal_profile_page.dart';
 import 'package:stalkbook/presentation/pages/register/login_page.dart';
 import 'package:stalkbook/presentation/pages/shop/shop_page.dart';
@@ -30,7 +31,13 @@ int pageOfController = 0;
 class WebScreenLayout extends StatefulWidget {
   final Widget? body;
   final UserPersonalInfo? userInfoForMessagePage;
-  const WebScreenLayout({super.key, this.body, this.userInfoForMessagePage});
+  final int initialPage;
+  const WebScreenLayout({
+    super.key,
+    this.body,
+    this.userInfoForMessagePage,
+    this.initialPage = 0,
+  });
 
   @override
   State<WebScreenLayout> createState() => _WebScreenLayoutState();
@@ -41,7 +48,8 @@ class _WebScreenLayoutState extends State<WebScreenLayout> {
 
   @override
   void initState() {
-    pageController = PageController(initialPage: pageOfController);
+    pageOfController = widget.initialPage;
+    pageController = PageController(initialPage: widget.initialPage);
     super.initState();
   }
 
@@ -52,14 +60,19 @@ class _WebScreenLayoutState extends State<WebScreenLayout> {
   }
 
   void onPageChanged(int page) {
-    setState(() => page = page);
+    setState(() => pageOfController = page);
   }
 
   void navigationTapped(int page) {
     if (widget.body != null) {
-      setState(() => page = page);
-      Navigator.of(context).push(MaterialPageRoute(
-          builder: (BuildContext context) => const WebScreenLayout()));
+      pageOfController = page;
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(
+          builder: (BuildContext context) =>
+              WebScreenLayout(initialPage: page),
+        ),
+        (route) => false,
+      );
     } else {
       pageController.jumpToPage(page);
       setState(() => pageOfController = page);
@@ -162,6 +175,7 @@ class _WebScreenLayoutState extends State<WebScreenLayout> {
                 offset: const Offset(90, 12),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(5)),
+                onSelected: (_) => navigationTapped(4),
                 child: Icon(
                   pageOfController == 4
                       ? Icons.favorite_rounded
